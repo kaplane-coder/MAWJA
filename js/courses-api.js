@@ -388,6 +388,7 @@ function renderCourseCard(course) {
   const instructorName = [instructor.first_name, instructor.last_name].filter(Boolean).join(' ') || 'MAWJA Instructor';
   const badgeHTML = course.badge ? `<span class="course-badge">${course.badge}</span>` : '';
   const levelClass = course.level === 'intermediate' ? 'intermediate' : '';
+  const priceDisplay = (!course.price || course.price == 0) ? 'مجاني' : `${course.price} د.ج`;
 
   return `
     <div class="course-card" data-category="${course.category}" data-id="${course.id}">
@@ -396,7 +397,10 @@ function renderCourseCard(course) {
         ${badgeHTML}
       </div>
       <div class="course-content">
-        <span class="course-category">${course.category}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="course-category">${course.category}</span>
+          <span style="font-weight:700;color:var(--primary);font-size:0.9rem;">${priceDisplay}</span>
+        </div>
         <h4>${course.title}</h4>
         <p>${course.short_description || course.description?.substring(0, 100) + '...'}</p>
         <div class="course-meta">

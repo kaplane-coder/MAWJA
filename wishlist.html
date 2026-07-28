@@ -372,7 +372,7 @@
                                 <h4>${course.title}</h4>
                                 <p>${course.short_description || course.description?.substring(0, 80) + '...'}</p>
                                 <div class="wishlist-meta">
-                                    <span class="wishlist-price">$${course.price || 0}</span>
+                                    <span class="wishlist-price">${course.price > 0 ? course.price + ' د.ج' : 'مجاني (Free)'}</span>
                                     <a href="course-detail.html?id=${course.id}" class="btn btn-primary btn-sm">Enroll Now</a>
                                 </div>
                             </div>

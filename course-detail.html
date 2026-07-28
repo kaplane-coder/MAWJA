@@ -377,7 +377,7 @@
                         <div class="play-btn"><i class="fas fa-play"></i></div>
                     </div>
                     <div class="sidebar-content">
-                        <div class="price-tag">$49.99 <span>$199.99</span></div>
+                        <div class="price-tag">4,900 د.ج <span>19,900 د.ج</span></div>
                         <a href="checkout.html" class="btn btn-primary btn-lg enroll-btn">
                             <i class="fas fa-shopping-cart"></i>
                             Enroll Now
@@ -657,6 +657,11 @@
                     if (titleElem) titleElem.textContent = course.title;
                     if (descElem) descElem.textContent = course.short_description || course.description;
                     if (catElem) catElem.textContent = course.category;
+
+                    const priceElem = document.querySelector('.price-tag');
+                    if (priceElem) {
+                        priceElem.innerHTML = (!course.price || course.price == 0) ? 'مجاني (Free)' : `${course.price} د.ج`;
+                    }
 
                     // Fetch and render dynamic syllabus lessons
                     const lessons = await fetchCourseLessons(courseId);
