@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Course — MAWJA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .wizard-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+        }
+
+        .wizard-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .wizard-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gray-200);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-circle {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.2);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .step-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .step-item.active .step-title {
+            color: var(--primary);
+        }
+
+        .wizard-step-content {
+            display: none;
+        }
+
+        .wizard-step-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lesson-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .remove-lesson-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--accent-pink);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-cta"></div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 100px; min-height: 80vh; background: var(--gray-50);">
+        <div class="container">
+            <div class="wizard-container">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; font-weight: 800; color: var(--gray-900);">Create & Publish Course</h1>
+                    <p style="color: var(--gray-500);">Build your curriculum, add video lessons, and share with students worldwide.</p>
+                </div>
+
+                <!-- Wizard Progress Steps -->
+                <div class="wizard-steps">
+                    <div class="step-item active" id="stepIndicator1">
+                        <div class="step-circle">1</div>
+                        <span class="step-title">Course Details</span>
+                    </div>
+                    <div class="step-item" id="stepIndicator2">
+                        <div class="step-circle">2</div>
+                        <span class="step-title">Add Lessons</span>
+                    </div>
+                    <div class="step-item" id="stepIndicator3">
+                        <div class="step-circle">3</div>
+                        <span class="step-title">Review & Publish</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Basic Information -->
+                <div class="wizard-step-content active" id="stepContent1">
+                    <form id="courseInfoForm">
+                        <div style="margin-bottom: 1.25rem;">
+                            <label class="form-label">Course Title *</label>
+                            <input type="text" id="wizardTitle" class="form-input" placeholder="e.g. Complete Web Development Bootcamp 2026" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                            <div>
+                                <label class="form-label">Category *</label>
+                                <select id="wizardCategory" class="form-select" required>
+                                    <option value="Programming & AI">Programming & AI</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                    <option value="Design & Creative">Design & Creative</option>
+                                    <option value="Freelancing">Freelancing</option>
+                                    <option value="Business">Business</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Level</label>
+                                <select id="wizardLevel" class="form-select">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                            <div>
+                                <label class="form-label">Price ($ USD)</label>
+                                <input type="number" id="wizardPrice" class="form-input" placeholder="0 for Free" step="0.01" value="0">
+                            </div>
+                            <div>
+                                <label class="form-label">Thumbnail Image URL</label>
+                                <input type="url" id="wizardThumbnail" class="form-input" placeholder="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Short Summary</label>
+                            <input type="text" id="wizardShortDesc" class="form-input" placeholder="Brief 1-sentence overview of the course...">
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label class="form-label">Full Description *</label>
+                            <textarea id="wizardDescription" class="form-textarea" rows="4" placeholder="Detail what students will learn, prerequisites, and goals..." required></textarea>
+                        </div>
+                        <div style="text-align: right;">
+                            <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(2)">
+                                Next: Add Lessons <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 2: Curriculum & Video Lessons -->
+                <div class="wizard-step-content" id="stepContent2">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--gray-800);">Course Lessons</h3>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="addLessonCard()">
+                            <i class="fas fa-plus"></i> Add Lesson
+                        </button>
+                    </div>
+
+                    <div id="lessonsListContainer">
+                        <!-- Dynamic Lesson Cards will be added here -->
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(1)">
+                            <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(3)">
+                            Next: Preview & Publish <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Review & Publish -->
+                <div class="wizard-step-content" id="stepContent3">
+                    <div style="background: var(--gray-50); border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;" id="previewTitle">Course Title</h3>
+                        <p style="color: var(--gray-600); margin-bottom: 1rem;" id="previewDesc">Description preview...</p>
+                        <div style="display: flex; gap: 1rem; color: var(--gray-500); font-size: 0.9rem;">
+                            <span><i class="fas fa-folder"></i> <strong id="previewCategory">Category</strong></span>
+                            <span><i class="fas fa-signal"></i> <strong id="previewLevel">Level</strong></span>
+                            <span><i class="fas fa-film"></i> <strong id="previewLessonCount">0 Lessons</strong></span>
+                        </div>
+                    </div>
+
+                    <div id="publishAlertContainer"></div>
+
+                    <div style="display: flex; justify-content: space-between;">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(2)">
+                            <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back
+                        </button>
+                        <button type="button" id="publishBtn" class="btn btn-primary btn-lg" onclick="handlePublishCourse()">
+                            <i class="fas fa-rocket" style="margin-right: 8px;"></i> Publish Course Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        let currentStep = 1;
+        let lessonsData = [];
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            const user = await requireAuth();
+            if (!user) return;
+
+            // Add default first lesson card
+            addLessonCard('Introduction & Overview', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'Getting Started', 5);
+        });
+
+        function goToStep(step) {
+            if (step === 2) {
+                const title = document.getElementById('wizardTitle').value.trim();
+                const desc = document.getElementById('wizardDescription').value.trim();
+                if (!title || !desc) {
+                    alert('Please fill out the Course Title and Description.');
+                    return;
+                }
+            }
+
+            if (step === 3) {
+                collectLessonsData();
+                document.getElementById('previewTitle').textContent = document.getElementById('wizardTitle').value;
+                document.getElementById('previewDesc').textContent = document.getElementById('wizardDescription').value;
+                document.getElementById('previewCategory').textContent = document.getElementById('wizardCategory').value;
+                document.getElementById('previewLevel').textContent = document.getElementById('wizardLevel').value;
+                document.getElementById('previewLessonCount').textContent = `${lessonsData.length} Lessons`;
+            }
+
+            currentStep = step;
+            document.querySelectorAll('.step-item').forEach((el, idx) => {
+                if (idx + 1 === step) {
+                    el.classList.add('active');
+                    el.classList.remove('completed');
+                } else if (idx + 1 < step) {
+                    el.classList.remove('active');
+                    el.classList.add('completed');
+                } else {
+                    el.classList.remove('active', 'completed');
+                }
+            });
+
+            document.querySelectorAll('.wizard-step-content').forEach((el, idx) => {
+                if (idx + 1 === step) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+        }
+
+        function addLessonCard(title = '', videoUrl = '', section = 'Section 1', duration = 10) {
+            const container = document.getElementById('lessonsListContainer');
+            const cardId = 'lesson_' + Date.now() + Math.random().toString(36).substring(2, 5);
+
+            const card = document.createElement('div');
+            card.className = 'lesson-card';
+            card.id = cardId;
+            card.innerHTML = `
+                <button type="button" class="remove-lesson-btn" onclick="document.getElementById('${cardId}').remove()"><i class="fas fa-trash"></i></button>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 0.75rem;">
+                    <div>
+                        <label class="form-label" style="font-size:0.8rem;">Lesson Title *</label>
+                        <input type="text" class="form-input lesson-title" value="${title}" placeholder="e.g. Setup Environment & Tools" required>
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size:0.8rem;">Section Name</label>
+                        <input type="text" class="form-input lesson-section" value="${section}" placeholder="e.g. Getting Started">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="form-label" style="font-size:0.8rem;">Video URL (YouTube, Vimeo, or MP4)</label>
+                        <input type="url" class="form-input lesson-url" value="${videoUrl}" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size:0.8rem;">Duration (min)</label>
+                        <input type="number" class="form-input lesson-duration" value="${duration}">
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+
+        function collectLessonsData() {
+            lessonsData = [];
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach((card, index) => {
+                const title = card.querySelector('.lesson-title')?.value.trim();
+                const section_name = card.querySelector('.lesson-section')?.value.trim() || 'Section 1';
+                const video_url = card.querySelector('.lesson-url')?.value.trim() || '';
+                const duration_minutes = parseInt(card.querySelector('.lesson-duration')?.value) || 10;
+
+                if (title) {
+                    lessonsData.push({
+                        title,
+                        section_name,
+                        video_url,
+                        duration_minutes,
+                        order_num: index + 1
+                    });
+                }
+            });
+        }
+
+        async function handlePublishCourse() {
+            const btn = document.getElementById('publishBtn');
+            setButtonLoading(btn, true);
+
+            const title = document.getElementById('wizardTitle').value.trim();
+            const category = document.getElementById('wizardCategory').value;
+            const level = document.getElementById('wizardLevel').value;
+            const price = parseFloat(document.getElementById('wizardPrice').value) || 0;
+            const thumbnail_url = document.getElementById('wizardThumbnail').value.trim() || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600';
+            const short_description = document.getElementById('wizardShortDesc').value.trim();
+            const description = document.getElementById('wizardDescription').value.trim();
+
+            const totalDuration = lessonsData.reduce((acc, curr) => acc + curr.duration_minutes, 0);
+            const duration_hours = Math.max(1, Math.round(totalDuration / 60));
+
+            // 1. Create Course Row
+            const courseRes = await createCourse({
+                title,
+                category,
+                level,
+                price,
+                thumbnail_url,
+                short_description,
+                description,
+                lessons_count: lessonsData.length,
+                duration_hours,
+                badge: 'New'
+            });
+
+            if (!courseRes.success) {
+                setButtonLoading(btn, false);
+                alert('Error publishing course: ' + courseRes.error);
+                return;
+            }
+
+            const courseId = courseRes.data.id;
+
+            // 2. Create Lessons Rows
+            if (lessonsData.length > 0) {
+                for (const l of lessonsData) {
+                    await addLessonToCourse({
+                        course_id: courseId,
+                        title: l.title,
+                        section_name: l.section_name,
+                        video_url: l.video_url,
+                        duration_minutes: l.duration_minutes,
+                        order_num: l.order_num
+                    });
+                }
+            }
+
+            setButtonLoading(btn, false);
+            alert('🎉 Congratulations! Your course and lessons have been successfully published!');
+            window.location.href = `course-detail.html?id=${courseId}`;
+        }
+    </script>
+</body>
+
+</html>

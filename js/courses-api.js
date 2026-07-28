@@ -445,3 +445,30 @@ async function createCourse({ title, category, description, short_description, l
   }
 }
 
+// ============================================
+// Add Lesson to Course
+// ============================================
+async function addLessonToCourse({ course_id, title, description = '', video_url = '', duration_minutes = 10, section_name = 'Section 1', order_num = 1, is_free = false }) {
+  try {
+    const { data, error } = await db()
+      .from('lessons')
+      .insert({
+        course_id,
+        title,
+        description,
+        video_url,
+        duration_minutes,
+        section_name,
+        order_num,
+        is_free
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+}
+
