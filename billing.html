@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAWJA Billing - Manage your payment methods and view transaction history.">
+    <title>Billing - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--gray-50);
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .billing-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .billing-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .billing-card h3 a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .payment-card.primary {
+            border-color: var(--primary);
+            background: rgba(10, 26, 255, 0.02);
+        }
+
+        .payment-card-icon {
+            width: 50px;
+            height: 35px;
+            background: var(--gray-100);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .payment-card-icon.visa {
+            color: #1A1F71;
+        }
+
+        .payment-card-icon.mastercard {
+            color: #EB001B;
+        }
+
+        .payment-card-info {
+            flex: 1;
+        }
+
+        .payment-card-info h5 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-card-info p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .payment-card-badge {
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+        }
+
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transactions-table th,
+        .transactions-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .transactions-table th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+
+        .transactions-table td {
+            font-size: 0.9375rem;
+            color: var(--gray-700);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .status-badge.pending {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent-orange);
+        }
+
+        .add-payment-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 2px dashed var(--gray-300);
+            border-radius: 0.75rem;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-payment-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .transactions-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop"
+                        alt="User" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 500; color: var(--gray-700);">Ahmed</span>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h5>Learning</h5>
+                    <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="my-courses.html" class="sidebar-link"><i class="fas fa-book"></i> My Courses</a>
+                    <a href="wishlist.html" class="sidebar-link"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="certificates.html" class="sidebar-link"><i class="fas fa-certificate"></i> Certificates</a>
+                </div>
+                <div class="sidebar-section">
+                    <h5>Account</h5>
+                    <a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+                    <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="billing.html" class="sidebar-link active"><i class="fas fa-credit-card"></i> Billing</a>
+                </div>
+                <div class="sidebar-section">
+                    <a href="login.html" class="sidebar-link" style="color: var(--accent-pink);"><i
+                            class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="page-title">Billing</h1>
+            <p class="page-subtitle">Manage your payment methods and view transaction history</p>
+
+            <!-- Payment Methods -->
+            <div class="billing-card">
+                <h3>Payment Methods <a href="#">+ Add New</a></h3>
+                <div class="payment-methods">
+                    <div class="payment-card primary">
+                        <div class="payment-card-icon visa"><i class="fab fa-cc-visa"></i></div>
+                        <div class="payment-card-info">
+                            <h5>Visa ending in 4242</h5>
+                            <p>Expires 12/2026</p>
+                        </div>
+                        <span class="payment-card-badge">Primary</span>
+                    </div>
+
+                    <div class="payment-card">
+                        <div class="payment-card-icon mastercard"><i class="fab fa-cc-mastercard"></i></div>
+                        <div class="payment-card-info">
+                            <h5>Mastercard ending in 8888</h5>
+                            <p>Expires 08/2025</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Set Primary</button>
+                    </div>
+
+                    <div class="add-payment-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Payment Method
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="billing-card">
+                <h3>Transaction History</h3>
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dec 20, 2024</td>
+                            <td>Complete Digital Marketing Mastery</td>
+                            <td>$49.99</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary);">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>Dec 10, 2024</td>
+                            <td>UI/UX Design Fundamentals</td>
+                            <td>$39.99</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary);">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>Nov 28, 2024</td>
+                            <td>Python Programming Bootcamp</td>
+                            <td>$59.99</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary);">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>Nov 15, 2024</td>
+                            <td>Freelancing Masterclass</td>
+                            <td>$29.99</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary);">Download</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Billing Address -->
+            <div class="billing-card">
+                <h3>Billing Address <a href="#">Edit</a></h3>
+                <div style="color: var(--gray-600);">
+                    <p style="margin: 0;">Ahmed Benali</p>
+                    <p style="margin: 0;">123 Main Street</p>
+                    <p style="margin: 0;">Algiers, 16000</p>
+                    <p style="margin: 0;">Algeria</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

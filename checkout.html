@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - Complete your course enrollment on MAWJA">
+    <title>Checkout - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-page {
+            padding-top: 80px;
+            background: var(--gray-50);
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .checkout-main {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .checkout-main h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .checkout-steps {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .checkout-step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background: var(--gray-50);
+            color: var(--gray-500);
+        }
+
+        .checkout-step.active {
+            background: linear-gradient(135deg, rgba(10, 26, 255, 0.1), rgba(0, 212, 255, 0.1));
+            color: var(--primary);
+        }
+
+        .checkout-step.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: currentColor;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .checkout-step.active .step-number,
+        .checkout-step.completed .step-number {
+            background: currentColor;
+        }
+
+        .step-text {
+            font-weight: 500;
+        }
+
+        .payment-methods {
+            margin-bottom: 2rem;
+        }
+
+        .payment-methods h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--gray-300);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(10, 26, 255, 0.02);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .payment-option span {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .card-form {
+            margin-top: 1.5rem;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .card-icons i {
+            font-size: 1.5rem;
+            color: var(--gray-400);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .secure-badge i {
+            color: var(--accent-green);
+        }
+
+        .order-summary {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 60px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-info h4 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-item-info p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .order-item-price {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .promo-code {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-code input {
+            flex: 1;
+        }
+
+        .order-totals {
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .order-row.total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .order-row .discount {
+            color: var(--accent-green);
+        }
+
+        .guarantee {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 0.75rem;
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+        }
+
+        .guarantee i {
+            color: var(--accent-green);
+            font-size: 1.25rem;
+            margin-top: 0.125rem;
+        }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            max-width: 450px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-green), #34d399);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+
+        .success-content h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .success-content p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <div class="checkout-page">
+        <div class="checkout-container">
+            <div class="checkout-grid">
+                <!-- Main Checkout Form -->
+                <div class="checkout-main">
+                    <h1>Complete Your Purchase</h1>
+
+                    <!-- Steps -->
+                    <div class="checkout-steps">
+                        <div class="checkout-step completed">
+                            <div class="step-number"><i class="fas fa-check"></i></div>
+                            <span class="step-text">Course Selected</span>
+                        </div>
+                        <div class="checkout-step active">
+                            <div class="step-number">2</div>
+                            <span class="step-text">Payment</span>
+                        </div>
+                        <div class="checkout-step">
+                            <div class="step-number">3</div>
+                            <span class="step-text">Confirmation</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <h3>Payment Method</h3>
+                        <div class="payment-options">
+                            <div class="payment-option selected" onclick="selectPayment(this)">
+                                <i class="fas fa-credit-card" style="color: var(--primary);"></i>
+                                <span>Credit Card</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this)">
+                                <i class="fab fa-paypal" style="color: #003087;"></i>
+                                <span>PayPal</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this)">
+                                <i class="fab fa-google-pay" style="color: #4285F4;"></i>
+                                <span>Google Pay</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Form -->
+                    <div class="card-form">
+                        <div class="form-group">
+                            <label class="form-label" for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" class="form-input" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="card-number">Card Number</label>
+                            <input type="text" id="card-number" class="form-input" placeholder="1234 5678 9012 3456"
+                                required maxlength="19">
+                            <div class="card-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                            </div>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label class="form-label" for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" class="form-input" placeholder="MM/YY" required
+                                    maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-input" placeholder="123" required maxlength="4">
+                            </div>
+                        </div>
+
+                        <div class="secure-badge">
+                            <i class="fas fa-lock"></i>
+                            Your payment information is encrypted and secure. We never store your card details.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+
+                    <div class="order-item">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=150&h=100&fit=crop"
+                            alt="Course">
+                        <div class="order-item-info">
+                            <h4>Complete Digital Marketing Mastery</h4>
+                            <p>24 lessons • 8 hours</p>
+                        </div>
+                        <span class="order-item-price">$49.99</span>
+                    </div>
+
+                    <div class="promo-code">
+                        <input type="text" class="form-input" placeholder="Promo code">
+                        <button class="btn btn-outline btn-sm">Apply</button>
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="order-row">
+                            <span>Subtotal</span>
+                            <span>$199.99</span>
+                        </div>
+                        <div class="order-row">
+                            <span>Discount (75% off)</span>
+                            <span class="discount">-$150.00</span>
+                        </div>
+                        <div class="order-row total">
+                            <span>Total</span>
+                            <span>$49.99</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1.5rem;"
+                        onclick="processPayment()">
+                        <i class="fas fa-lock"></i>
+                        Complete Purchase
+                    </button>
+
+                    <div class="guarantee">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>30-Day Money-Back Guarantee</strong><br>
+                            Not satisfied? Get a full refund within 30 days, no questions asked.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h2>Payment Successful!</h2>
+            <p>Congratulations! You now have access to "Complete Digital Marketing Mastery". Start learning right away!
+            </p>
+            <a href="learn.html" class="btn btn-primary btn-lg" style="width: 100%;">
+                <i class="fas fa-play"></i>
+                Start Learning Now
+            </a>
+            <a href="my-courses.html" class="btn btn-outline" style="width: 100%; margin-top: 0.75rem;">
+                Go to My Courses
+            </a>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Format card number
+        document.getElementById('card-number').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+            value = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = value;
+        });
+
+        // Format expiry
+        document.getElementById('expiry').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        function processPayment() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(function () {
+                document.getElementById('successModal').classList.add('show');
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

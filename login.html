@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to MAWJA - Access your courses and continue learning.">
+    <title>Login - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -30%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+        }
+
+        .auth-left::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -20%;
+            width: 50%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .auth-brand {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .auth-brand .logo {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .auth-brand .logo-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.75rem;
+        }
+
+        .auth-brand h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .auth-brand p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .auth-features {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .auth-features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .auth-features i {
+            width: 24px;
+            color: var(--secondary);
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            background: var(--gray-50);
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-form-container h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .auth-form-container>p {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .auth-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: all 0.3s;
+            cursor: pointer;
+            background: var(--white);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .social-btn i {
+            font-size: 1.25rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            cursor: pointer;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-link {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--gray-600);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 968px) {
+            .auth-left {
+                display: none;
+            }
+
+            .auth-right {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-page">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-brand">
+                <a href="index.html" class="logo">
+        <img src="img/logo-white.png" alt="" style="height: 300px; max-width: 100%; object-fit: contain;">
+      </a>
+                <h2>Welcome Back!</h2>
+                <p>Continue your learning journey and build the skills that will shape your future.</p>
+                <ul class="auth-features">
+                    <li><i class="fas fa-check-circle"></i> Access 100+ practical courses</li>
+                    <li><i class="fas fa-check-circle"></i> Learn from expert instructors</li>
+                    <li><i class="fas fa-check-circle"></i> Track your progress</li>
+                    <li><i class="fas fa-check-circle"></i> Earn certificates</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h1>Log In</h1>
+                <p>Enter your credentials to access your account</p>
+
+                <div class="auth-form">
+                    <!-- Social Login -->
+                    <div class="social-login">
+                        <button class="social-btn">
+                            <i class="fab fa-google" style="color: #EA4335;"></i>
+                            Google
+                        </button>
+                        <button class="social-btn">
+                            <i class="fab fa-facebook-f" style="color: #1877F2;"></i>
+                            Facebook
+                        </button>
+                    </div>
+
+                    <div class="divider">or continue with email</div>
+
+                    <!-- Red Alert Container -->
+                    <div id="auth-alert-container"></div>
+
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="password" class="form-input"
+                                    placeholder="Enter your password" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword()"></i>
+                            </div>
+                        </div>
+
+                        <div class="remember-forgot">
+                            <label class="remember-me">
+                                <input type="checkbox">
+                                Remember me
+                            </label>
+                            <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                        </div>
+
+                        <button type="button" id="loginSubmitBtn" onclick="handleLoginSubmit(event)" class="btn btn-primary btn-lg" style="width: 100%;">
+                            Log In
+                        </button>
+                    </form>
+
+                    <p class="auth-footer">
+                        Don't have an account? <a href="signup.html">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function togglePassword() {
+            const password = document.getElementById('password');
+            const toggle = document.querySelector('.password-toggle');
+            if (password.type === 'password') {
+                password.type = 'text';
+                toggle.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                password.type = 'password';
+                toggle.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Direct, guaranteed login click handler
+        async function handleLoginSubmit(e) {
+            if (e) e.preventDefault();
+
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+
+            const email = emailInput ? emailInput.value.trim() : '';
+            const password = passwordInput ? passwordInput.value : '';
+
+            if (!email || !password) {
+                showAuthMessage('auth-alert-container', '⚠️ Please enter both your email address and password.', 'error');
+                alert('⚠️ Please enter both your email address and password.');
+                return;
+            }
+
+            const btn = document.getElementById('loginSubmitBtn') || document.querySelector('button[type="submit"]');
+            if (btn) setButtonLoading(btn, true);
+
+            try {
+                const result = await signInWithEmail(email, password);
+
+                if (btn) setButtonLoading(btn, false);
+
+                if (result.success) {
+                    showAuthMessage('auth-alert-container', '🎉 Logged in successfully! Redirecting...', 'success');
+                    alert('🎉 Logged in successfully! Redirecting to your dashboard...');
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirect = urlParams.get('redirect') || 'dashboard.html';
+                    window.location.href = redirect;
+                } else {
+                    let errMsg = result.error || 'Invalid login credentials';
+                    if (errMsg.includes('Email not confirmed') || errMsg.includes('email_not_confirmed')) {
+                        errMsg = '📩 Email not verified yet. Please check your email inbox and click the confirmation link before logging in.';
+                    } else if (errMsg.includes('Invalid login credentials')) {
+                        errMsg = '❌ Incorrect email or password. Please check your credentials and try again.';
+                    }
+                    showAuthMessage('auth-alert-container', errMsg, 'error');
+                    alert(errMsg);
+                }
+            } catch (err) {
+                if (btn) setButtonLoading(btn, false);
+                showAuthMessage('auth-alert-container', 'Error logging in: ' + err.message, 'error');
+                alert('Error logging in: ' + err.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add red alert container before form
+            const formContainer = document.querySelector('.auth-form-container');
+            if (formContainer && !document.getElementById('auth-alert-container')) {
+                const alertBox = document.createElement('div');
+                alertBox.id = 'auth-alert-container';
+                formContainer.insertBefore(alertBox, formContainer.querySelector('form') || formContainer.querySelector('.social-login'));
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('verified') === 'true') {
+                showAuthMessage('auth-alert-container', '🎉 Email verified successfully! You can now log in.', 'success');
+            }
+        });
+    </script>
+</body>
+
+</html>

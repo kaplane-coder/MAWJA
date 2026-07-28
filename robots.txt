@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /settings.html
+Disallow: /billing.html
+Disallow: /my-courses.html
+Disallow: /wishlist.html
+Disallow: /certificates.html
+Disallow: /learn.html
+Disallow: /checkout.html
+
+Sitemap: https://yourdomain.com/sitemap.xml

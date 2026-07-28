@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Become an instructor on MAWJA - Share your expertise and earn by teaching in-demand skills.">
+    <title>Become an Instructor - MAWJA</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Become an Instructor - MAWJA">
+    <meta property="og:description" content="Share your expertise and earn by teaching in-demand skills on MAWJA.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .instructor-hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: calc(80px + 5rem) 0 5rem;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instructor-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .instructor-hero h1 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 3rem;
+        }
+
+        .instructor-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: var(--white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .application-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-xl);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="instructor.html">Become Formateur</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="instructor.html">Become Formateur</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="instructor-hero">
+        <div class="container">
+            <h1>Share Your <span style="color: var(--secondary);">Knowledge</span></h1>
+            <p>Join MAWJA as an instructor and help thousands of learners acquire practical skills. Earn income while
+                making an impact.</p>
+            <a href="#apply" class="btn btn-primary btn-lg" style="background: var(--white); color: var(--primary);">
+                <i class="fas fa-chalkboard-teacher"></i>
+                Apply as Instructor
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Teach on <span class="text-gradient">MAWJA</span>?</h2>
+                <p>We provide everything you need to succeed as an online instructor.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <h4>Earn While Teaching</h4>
+                    <p>Get competitive revenue share for every enrollment. The more students you reach, the more you
+                        earn.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-globe-africa"></i></div>
+                    <h4>Reach Thousands</h4>
+                    <p>Access our growing community of learners across North Africa and beyond. We handle marketing.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-tools"></i></div>
+                    <h4>Creation Support</h4>
+                    <p>Get guidance on course structure, video production tips, and content optimization.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Track your course performance, student progress, and earnings in real-time.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                    <h4>Instructor Community</h4>
+                    <p>Connect with fellow instructors, share insights, and grow together.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-headset"></i></div>
+                    <h4>Dedicated Support</h4>
+                    <p>Get help from our instructor success team whenever you need it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" style="background: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2>How to <span class="text-gradient">Get Started</span></h2>
+                <p>Becoming a MAWJA instructor is simple and straightforward.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Apply</h4>
+                    <p>Fill out our application form with your expertise and course idea.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Get Approved</h4>
+                    <p>Our team reviews your application and provides feedback within 48 hours.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Create Content</h4>
+                    <p>Build your course with our guidelines and support. We help you succeed.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4>Launch & Earn</h4>
+                    <p>Publish your course and start earning as students enroll.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="section" id="apply">
+        <div class="container">
+            <div class="section-header">
+                <h2>Apply as <span class="text-gradient">Instructor</span></h2>
+                <p>Tell us about yourself and your expertise. We'll get back to you soon!</p>
+            </div>
+
+            <div class="application-form">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="expertise">Area of Expertise *</label>
+                        <select id="expertise" class="form-input" required>
+                            <option value="">Select your expertise</option>
+                            <option value="marketing">Digital Marketing</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="programming">Programming & AI</option>
+                            <option value="freelancing">Freelancing</option>
+                            <option value="business">Business & Entrepreneurship</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="experience">Experience (Years) *</label>
+                        <input type="number" id="experience" class="form-input" placeholder="Years of experience"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="course-idea">Course Idea *</label>
+                        <textarea id="course-idea" class="form-textarea"
+                            placeholder="Briefly describe the course you'd like to create..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="portfolio">Portfolio/LinkedIn URL</label>
+                        <input type="url" id="portfolio" class="form-input"
+                            placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Make an Impact?</h2>
+                <p>Start your journey as a MAWJA instructor and help shape the future of education.</p>
+                <a href="#apply" class="btn btn-primary btn-lg"
+                    style="background: var(--white); color: var(--primary);">
+                    Apply Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+                    <p>Empowering the next generation with practical, job-ready skills.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="#">Learning Paths</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="instructor.html">Become Formateur</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MAWJA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('.application-form form') || document.querySelector('form');
+            if (!form) return;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const name = document.getElementById('name')?.value?.trim();
+                const email = document.getElementById('email')?.value?.trim();
+                const expertiseSelect = document.getElementById('expertise');
+                const expertise = expertiseSelect?.options[expertiseSelect.selectedIndex]?.text || '';
+                const experience = document.getElementById('experience')?.value?.trim();
+                const courseIdea = document.getElementById('course-idea')?.value?.trim();
+                const portfolio = document.getElementById('portfolio')?.value?.trim() || 'N/A';
+
+                // Validation
+                if (!name || !email || !experience || !courseIdea || expertiseSelect?.value === '') {
+                    alert('⚠️ Please fill in all required fields (Full Name, Email, Area of Expertise, Experience, Course Idea)');
+                    return;
+                }
+
+                const fullMessage = `--- Instructor Application ---
+Expertise: ${expertise}
+Experience: ${experience} Years
+Portfolio: ${portfolio}
+
+Course Idea:
+${courseIdea}`.trim();
+
+                const btn = form.querySelector('button[type="submit"]');
+                if (btn) setButtonLoading(btn, true);
+
+                const res = await sendContactMessage(name, email, `Instructor Application (${expertise})`, fullMessage);
+
+                if (btn) setButtonLoading(btn, false);
+
+                if (res.success) {
+                    alert(`🎉 Thank you ${name}! Your application has been saved to Supabase.`);
+                    form.reset();
+                } else {
+                    alert('Error submitting application: ' + (res.error || 'Unknown error'));
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

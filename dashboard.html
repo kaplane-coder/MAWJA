@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your MAWJA Dashboard - Track your learning progress and manage your courses.">
+    <title>Dashboard - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-link .badge {
+            margin-left: auto;
+            background: var(--accent-pink);
+            color: var(--white);
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 1rem;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--gray-50);
+            min-height: calc(100vh - 80px);
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 1.5rem;
+            padding: 2rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h1 {
+            color: var(--white);
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .welcome-action .btn {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-card-icon.blue {
+            background: rgba(10, 26, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-card-icon.green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .stat-card-icon.orange {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent-orange);
+        }
+
+        .stat-card-icon.purple {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--accent-purple);
+        }
+
+        .stat-card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .stat-card-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .section-header a {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .my-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-progress-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .course-progress-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .course-progress-thumb {
+            height: 140px;
+            position: relative;
+        }
+
+        .course-progress-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-progress-content {
+            padding: 1.25rem;
+        }
+
+        .course-progress-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-progress-content p {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .activity-list {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+
+        .activity-icon.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .activity-icon.started {
+            background: rgba(10, 26, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .activity-icon.certificate {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent-orange);
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-info h5 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-info p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        @media (max-width: 1200px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" style="position: relative; margin-right: 1rem; color: var(--gray-600);"><i
+                        class="fas fa-bell" style="font-size: 1.25rem;"></i><span
+                        style="position: absolute; top: -5px; right: -5px; width: 8px; height: 8px; background: var(--accent-pink); border-radius: 50%;"></span></a>
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop"
+                        alt="User" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 500; color: var(--gray-700);">Ahmed</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--gray-400);"></i>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h5>Learning</h5>
+                    <a href="dashboard.html" class="sidebar-link active">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-book"></i>
+                        My Courses
+                        <span class="badge">3</span>
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-heart"></i>
+                        Wishlist
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-certificate"></i>
+                        Certificates
+                    </a>
+                </div>
+
+                <div class="sidebar-section">
+                    <h5>Account</h5>
+                    <a href="admin.html" id="adminSidebarLink" class="sidebar-link" style="display:none;color:var(--primary);font-weight:600;">
+                        <i class="fas fa-user-shield"></i>
+                        Admin Panel
+                    </a>
+                    <a href="profile.html" class="sidebar-link">
+                        <i class="fas fa-user"></i>
+                        Profile
+                    </a>
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                    <a href="billing.html" class="sidebar-link">
+                        <i class="fas fa-credit-card"></i>
+                        Billing
+                    </a>
+                </div>
+
+                <div class="sidebar-section">
+                    <h5>Support</h5>
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-question-circle"></i>
+                        Help Center
+                    </a>
+                    <a href="contact.html" class="sidebar-link">
+                        <i class="fas fa-envelope"></i>
+                        Contact Us
+                    </a>
+                </div>
+
+                <div class="sidebar-section"
+                    style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--gray-200);">
+                    <a href="login.html" class="sidebar-link" style="color: var(--accent-pink);">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-text">
+                    <h1>Welcome back, Learner! 👋</h1>
+                    <p>Track your courses or publish new ones directly.</p>
+                </div>
+                <div class="welcome-action" style="display:flex;gap:12px;">
+                    <a href="courses.html" class="btn btn-lg">Browse Courses</a>
+                    <button id="openCreateCourseBtn" class="btn btn-lg" style="background:#10B981;color:white;border:none;cursor:pointer;">
+                        <i class="fas fa-plus-circle"></i> + Add Course
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-card-icon blue"><i class="fas fa-book-open"></i></div>
+                    <div>
+                        <div class="stat-card-value">3</div>
+                        <div class="stat-card-label">Enrolled Courses</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <div class="stat-card-value">12</div>
+                        <div class="stat-card-label">Lessons Completed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon orange"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <div class="stat-card-value">8.5h</div>
+                        <div class="stat-card-label">Learning Time</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon purple"><i class="fas fa-certificate"></i></div>
+                    <div>
+                        <div class="stat-card-value">1</div>
+                        <div class="stat-card-label">Certificates Earned</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Courses -->
+            <div class="section-header">
+                <h2>Continue Learning</h2>
+                <a href="#">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="my-courses-grid">
+                <div class="course-progress-card">
+                    <div class="course-progress-thumb">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop"
+                            alt="Digital Marketing">
+                    </div>
+                    <div class="course-progress-content">
+                        <h4>Complete Digital Marketing Mastery</h4>
+                        <p>Chapter 4: Social Media Marketing</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>65% Complete</span>
+                            <span>16/24 lessons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-progress-card">
+                    <div class="course-progress-thumb">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=200&fit=crop"
+                            alt="UI/UX Design">
+                    </div>
+                    <div class="course-progress-content">
+                        <h4>UI/UX Design Fundamentals</h4>
+                        <p>Chapter 2: Design Principles</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%;"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>30% Complete</span>
+                            <span>6/20 lessons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-progress-card">
+                    <div class="course-progress-thumb">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&h=200&fit=crop"
+                            alt="Freelancing">
+                    </div>
+                    <div class="course-progress-content">
+                        <h4>Freelancing Masterclass</h4>
+                        <p>Chapter 1: Getting Started</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>10% Complete</span>
+                            <span>2/18 lessons</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+                <a href="#">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon completed"><i class="fas fa-check"></i></div>
+                    <div class="activity-info">
+                        <h5>Completed: Introduction to SEO</h5>
+                        <p>Digital Marketing Mastery</p>
+                    </div>
+                    <span class="activity-time">2 hours ago</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon started"><i class="fas fa-play"></i></div>
+                    <div class="activity-info">
+                        <h5>Started: Social Media Strategy</h5>
+                        <p>Digital Marketing Mastery</p>
+                    </div>
+                    <span class="activity-time">Yesterday</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon certificate"><i class="fas fa-award"></i></div>
+                    <div class="activity-info">
+                        <h5>Earned Certificate</h5>
+                        <p>Python Programming Basics</p>
+                    </div>
+                    <span class="activity-time">3 days ago</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon completed"><i class="fas fa-check"></i></div>
+                    <div class="activity-info">
+                        <h5>Completed: Color Theory</h5>
+                        <p>UI/UX Design Fundamentals</p>
+                    </div>
+                    <span class="activity-time">1 week ago</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div id="createCourseModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:2000;align-items:center;justify-content:center;padding:1rem;">
+        <div style="background:white;border-radius:1rem;max-width:550px;width:100%;padding:2rem;box-shadow:var(--shadow-2xl);position:relative;max-height:90vh;overflow-y:auto;">
+            <button id="closeCourseModalBtn" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--gray-400);">&times;</button>
+            <h2 style="margin-bottom:1.5rem;color:var(--gray-900);">Add New Course</h2>
+            <form id="createCourseForm">
+                <div style="margin-bottom:1rem;">
+                    <label class="form-label">Course Title</label>
+                    <input type="text" id="courseTitle" class="form-input" placeholder="e.g. Master React & Node.js" required>
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label class="form-label">Category</label>
+                    <select id="courseCategory" class="form-select" required>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                        <option value="Design & Creative">Design & Creative</option>
+                        <option value="Programming & AI">Programming & AI</option>
+                        <option value="Freelancing">Freelancing</option>
+                        <option value="Business">Business</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label class="form-label">Level</label>
+                    <select id="courseLevel" class="form-select">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label class="form-label">Price ($)</label>
+                    <input type="number" id="coursePrice" class="form-input" placeholder="29.99" step="0.01" value="0">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label class="form-label">Thumbnail Image URL</label>
+                    <input type="url" id="courseThumbnail" class="form-input" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <label class="form-label">Description</label>
+                    <textarea id="courseDescription" class="form-textarea" placeholder="Detailed description of what students will learn..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                    <i class="fas fa-plus"></i> Publish Course
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script src="js/admin-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Require user login
+            const user = await requireAuth();
+            if (!user) return;
+
+            // Load user profile & stats
+            const profile = await getUserProfile();
+            const welcomeHeading = document.querySelector('.welcome-card h1') || document.querySelector('.welcome-text h1') || document.querySelector('h1');
+            if (welcomeHeading) {
+                const name = profile ? ([profile.first_name, profile.last_name].filter(Boolean).join(' ') || user.email.split('@')[0]) : user.email.split('@')[0];
+                welcomeHeading.textContent = `Welcome back, ${name}! 👋`;
+            }
+
+            // Show Admin Link ONLY if user is Admin
+            if (profile && profile.role === 'admin') {
+                const adminLink = document.getElementById('adminSidebarLink');
+                if (adminLink) adminLink.style.display = 'flex';
+            }
+
+            // Hide/Show Add Course option based on role
+            const addCourseBtn = document.getElementById('openCreateCourseBtn');
+            const welcomeDesc = document.querySelector('.welcome-text p') || document.querySelector('.welcome-card p');
+            if (profile) {
+                if (profile.role === 'student') {
+                    if (addCourseBtn) addCourseBtn.style.display = 'none';
+                    if (welcomeDesc) welcomeDesc.textContent = 'Track your courses and study path directly.';
+                } else {
+                    if (addCourseBtn) addCourseBtn.style.display = 'inline-flex';
+                    if (welcomeDesc) welcomeDesc.textContent = 'Manage your student profile or publish new courses.';
+                }
+            }
+
+            // Load user stats
+            const stats = await getDashboardStats();
+            const statCardValues = document.querySelectorAll('.stat-card-value');
+            if (stats && statCardValues.length >= 4) {
+                statCardValues[0].textContent = stats.totalCourses || 0;
+                statCardValues[1].textContent = stats.totalLessonsCompleted || 0;
+                statCardValues[2].textContent = (stats.totalCourses * 4) + 'h'; // Simple mock learning hours
+                statCardValues[3].textContent = stats.certificates || 0;
+            }
+
+            // Load user enrollments in courses grid
+            const enrollments = await getMyEnrollments();
+            const grid = document.querySelector('.my-courses-grid');
+            if (grid) {
+                if (enrollments.length === 0) {
+                    grid.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:2rem;background:white;border-radius:1rem;box-shadow:var(--shadow-sm);width:100%;">
+                            <i class="fas fa-book-open fa-2x" style="color:var(--gray-300);margin-bottom:1rem;"></i>
+                            <h3>No courses enrolled</h3>
+                            <p style="color:var(--gray-500);margin-bottom:1rem;">Explore the catalog to start learning!</p>
+                            <a href="courses.html" class="btn btn-primary btn-sm">Explore Courses</a>
+                        </div>
+                    `;
+                } else {
+                    const cardsHTML = await Promise.all(enrollments.slice(0, 3).map(async (e) => {
+                        const course = e.courses;
+                        if (!course) return '';
+                        const progress = await getCourseProgress(course.id);
+                        const progressStatusText = progress === 100 ? 'Completed' : 'In Progress';
+
+                        return `
+                            <div class="course-progress-card" onclick="window.location.href='learn.html?id=${course.id}'" style="cursor:pointer;">
+                                <div class="course-progress-thumb">
+                                    <img src="${course.thumbnail_url || 'img/logo.png'}" alt="${course.title}">
+                                </div>
+                                <div class="course-progress-content">
+                                    <h4>${course.title}</h4>
+                                    <p>${progressStatusText}</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${progress}%;"></div>
+                                    </div>
+                                    <div class="progress-text">
+                                        <span>${progress}% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }));
+                    grid.innerHTML = cardsHTML.join('');
+                }
+            }
+
+            // Modal handlers
+            const modal = document.getElementById('createCourseModal');
+            const openBtn = document.getElementById('openCreateCourseBtn');
+            const closeBtn = document.getElementById('closeCourseModalBtn');
+            const form = document.getElementById('createCourseForm');
+
+            if (openBtn && modal) {
+                openBtn.addEventListener('click', () => modal.style.display = 'flex');
+            }
+            if (closeBtn && modal) {
+                closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            }
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    setButtonLoading(btn, true);
+
+                    const title = document.getElementById('courseTitle').value.trim();
+                    const category = document.getElementById('courseCategory').value;
+                    const level = document.getElementById('courseLevel').value;
+                    const price = parseFloat(document.getElementById('coursePrice').value) || 0;
+                    const thumbnail_url = document.getElementById('courseThumbnail').value.trim() || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop';
+                    const description = document.getElementById('courseDescription').value.trim();
+
+                    const res = await createCourse({
+                        title,
+                        category,
+                        level,
+                        price,
+                        thumbnail_url,
+                        description,
+                        badge: 'New'
+                    });
+
+                    setButtonLoading(btn, false);
+
+                    if (res.success) {
+                        alert('🎉 Course published successfully to Supabase!');
+                        modal.style.display = 'none';
+                        form.reset();
+                        window.location.href = 'courses.html';
+                    } else {
+                        alert('Error creating course: ' + res.error);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

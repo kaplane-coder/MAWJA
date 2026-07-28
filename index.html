@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="MAWJA - Learn practical, in-demand skills through hands-on courses designed for real careers. Start your learning journey today.">
+  <meta name="keywords" content="online learning, courses, digital skills, programming, design, marketing, freelancing">
+  <title>MAWJA - Learn Skills That Build Your Future</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="MAWJA - Learn Skills That Build Your Future">
+  <meta property="og:description" content="Learn practical, in-demand skills through hands-on courses designed for real careers. Join thousands of learners transforming their future.">
+  <meta property="og:image" content="img/logo.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MAWJA - Learn Skills That Build Your Future">
+  <meta name="twitter:description" content="Learn practical, in-demand skills through hands-on courses designed for real careers.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="instructor.html">Become Formateur</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="instructor.html">Become Formateur</a>
+      <a href="contact.html">Contact</a>
+      <a href="signup.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text fade-in">
+          <h1>Learn Skills That <span class="text-gradient">Build Your Future</span></h1>
+          <p>MAWJA helps you learn practical, in-demand skills through hands-on courses designed for real careers. Join
+            thousands of learners transforming their future.</p>
+          <div class="hero-cta">
+            <a href="courses.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-play-circle"></i>
+              Start Learning
+            </a>
+            <a href="courses.html" class="btn btn-secondary btn-lg">
+              Explore Courses
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=500&fit=crop"
+            alt="Students learning together" class="hero-image">
+
+          <div class="floating-card" style="top: 10%; left: -20px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div
+                style="width: 40px; height: 40px; background: linear-gradient(135deg, #10B981, #00D4FF); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div>
+                <div id="hero-students-count" style="font-weight: 600; color: #111827;">0</div>
+                <div style="font-size: 12px; color: #6B7280;">Active Students</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card" style="bottom: 20%; right: -30px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div
+                style="width: 40px; height: 40px; background: linear-gradient(135deg, #7C3AED, #EC4899); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <div style="font-weight: 600; color: #111827;">5.0 Rating</div>
+                <div style="font-size: 12px; color: #6B7280;">Verified Feedback</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="stat-number" id="stat-courses">0</div>
+          <div class="stat-label">Courses Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="stat-number" id="stat-students">0</div>
+          <div class="stat-label">Active Students</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Practical Learning</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="stat-number" id="stat-instructors">0</div>
+          <div class="stat-label">Expert Mentors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Popular <span class="text-gradient">Categories</span></h2>
+        <p>Explore our most popular learning paths and discover skills that will shape your career.</p>
+      </div>
+
+      <div class="categories-grid stagger">
+        <div class="category-card marketing">
+          <div class="category-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h4>Digital Marketing</h4>
+          <p>SEO, Social Media, Ads & Growth</p>
+        </div>
+
+        <div class="category-card design">
+          <div class="category-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h4>Design & Creative</h4>
+          <p>UI/UX, Graphics, Video Editing</p>
+        </div>
+
+        <div class="category-card programming">
+          <div class="category-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h4>Programming & AI</h4>
+          <p>Web Dev, Python, Machine Learning</p>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <h4>Freelancing</h4>
+          <p>Build Your Online Career</p>
+        </div>
+
+        <div class="category-card business">
+          <div class="category-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4>Business & Entrepreneurship</h4>
+          <p>Start & Scale Your Business</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Courses Section -->
+  <section class="section" style="background: var(--gray-50);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured <span class="text-gradient">Courses</span></h2>
+        <p>Hand-picked courses to help you start your learning journey with the best content.</p>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop"
+              alt="Digital Marketing Course">
+            <span class="course-badge">Bestseller</span>
+          </div>
+          <div class="course-content">
+            <span class="course-category">Digital Marketing</span>
+            <h4>Complete Digital Marketing Mastery</h4>
+            <p>Learn SEO, social media marketing, Google Ads, and content strategy from scratch to advanced.</p>
+            <div class="course-meta">
+              <div class="course-level">
+                <span></span>
+                Beginner
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=250&fit=crop"
+              alt="UI/UX Design Course">
+            <span class="course-badge">New</span>
+          </div>
+          <div class="course-content">
+            <span class="course-category">Design & Creative</span>
+            <h4>UI/UX Design Fundamentals</h4>
+            <p>Master Figma, design thinking, and create stunning user interfaces for web and mobile apps.</p>
+            <div class="course-meta">
+              <div class="course-level">
+                <span></span>
+                Beginner
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop"
+              alt="Web Development Course">
+            <span class="course-badge">Popular</span>
+          </div>
+          <div class="course-content">
+            <span class="course-category">Programming & AI</span>
+            <h4>Full Stack Web Development</h4>
+            <p>Build modern web applications with HTML, CSS, JavaScript, React, Node.js and more.</p>
+            <div class="course-meta">
+              <div class="course-level intermediate">
+                <span></span>
+                Intermediate
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&h=250&fit=crop"
+              alt="Freelancing Course">
+          </div>
+          <div class="course-content">
+            <span class="course-category">Freelancing</span>
+            <h4>Freelancing Masterclass</h4>
+            <p>Start and grow your freelance career. Learn to find clients, price services, and build your brand.</p>
+            <div class="course-meta">
+              <div class="course-level">
+                <span></span>
+                Beginner
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=250&fit=crop"
+              alt="AI Course">
+            <span class="course-badge">Hot</span>
+          </div>
+          <div class="course-content">
+            <span class="course-category">Programming & AI</span>
+            <h4>AI & Machine Learning Basics</h4>
+            <p>Introduction to artificial intelligence, Python for ML, and building your first AI projects.</p>
+            <div class="course-meta">
+              <div class="course-level intermediate">
+                <span></span>
+                Intermediate
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 6 -->
+        <div class="course-card">
+          <div class="course-thumbnail">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=250&fit=crop"
+              alt="Business Course">
+          </div>
+          <div class="course-content">
+            <span class="course-category">Business</span>
+            <h4>Starting Your Online Business</h4>
+            <p>From idea to launch - learn how to validate, build, and grow a profitable online business.</p>
+            <div class="course-meta">
+              <div class="course-level">
+                <span></span>
+                Beginner
+              </div>
+              <a href="course-detail.html" class="btn btn-sm btn-primary">View Course</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="courses.html" class="btn btn-secondary btn-lg">View All Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why MAWJA Section -->
+  <section class="section why-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose <span class="text-gradient">MAWJA</span>?</h2>
+        <p>We're redefining education by focusing on what truly matters - skills that lead to real opportunities.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4>Practical & Hands-On</h4>
+          <p>Learn by doing with real projects, exercises, and practical assignments. No boring theory overload.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-target"></i>
+          </div>
+          <h4>Market-Oriented Skills</h4>
+          <p>Our curriculum is designed based on what employers and clients actually need in today's job market.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-universal-access"></i>
+          </div>
+          <h4>Simple & Accessible</h4>
+          <p>Clear explanations, structured paths, and affordable pricing make learning accessible to everyone.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h4>Learn Anytime, Anywhere</h4>
+          <p>Access courses on any device, at your own pace. Your education fits your schedule, not the other way
+            around.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our <span class="text-gradient">Students Say</span></h2>
+        <p>Hear from learners who have transformed their careers with MAWJA.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-content">MAWJA completely changed my career path. The digital marketing course gave me
+            real skills that I now use daily in my freelance work. Highly recommend!</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Sarah M."
+              class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h5>Sarah M.</h5>
+              <p>Digital Marketing Freelancer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-content">As a complete beginner, I was scared to start coding. MAWJA's step-by-step
+            approach made it so easy to understand. Now I'm building real websites!</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Ahmed K."
+              class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h5>Ahmed K.</h5>
+              <p>Junior Web Developer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-content">The UI/UX course was exactly what I needed to transition into design. The
+            practical projects helped me build a portfolio that landed me my dream job.</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Fatima B."
+              class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h5>Fatima B.</h5>
+              <p>UI/UX Designer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Start Your Learning Journey Today</h2>
+        <p>Join thousands of learners who are already building their future with practical, in-demand skills.</p>
+        <a href="courses.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-rocket"></i>
+          Join MAWJA Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+          </a>
+          <p>Empowering the next generation with practical, job-ready skills for the digital economy.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="courses.html">All Courses</a></li>
+            <li><a href="#">Learning Paths</a></li>
+            <li><a href="#">Free Resources</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="instructor.html">Become Formateur</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Feedback</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MAWJA. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="contact.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/courses-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+      // 1. Fetch featured courses
+      const grid = document.querySelector('.courses-grid');
+      if (grid) {
+        const courses = await fetchFeaturedCourses(6);
+        if (courses && courses.length > 0) {
+          grid.innerHTML = courses.map(renderCourseCard).join('');
+        }
+      }
+
+      // 2. Fetch live stats from Supabase
+      const stats = await getPlatformStats();
+      if (stats) {
+        const heroStudents = document.getElementById('hero-students-count');
+        const statCourses = document.getElementById('stat-courses');
+        const statStudents = document.getElementById('stat-students');
+        const statInstructors = document.getElementById('stat-instructors');
+
+        if (heroStudents) heroStudents.textContent = stats.students || 0;
+        if (statCourses) statCourses.textContent = stats.courses || 0;
+        if (statStudents) statStudents.textContent = stats.students || 0;
+        if (statInstructors) statInstructors.textContent = stats.instructors || 0;
+      }
+    });
+  </script>
+</body>
+
+</html>

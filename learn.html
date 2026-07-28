@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Digital Marketing - MAWJA Course Player">
+    <title>Learning: Digital Marketing - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: var(--gray-900);
+        }
+
+        .learning-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .learning-sidebar {
+            width: 360px;
+            background: var(--white);
+            overflow-y: auto;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-header .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+        }
+
+        .sidebar-header .back-btn:hover {
+            background: var(--gray-200);
+        }
+
+        .sidebar-header h3 {
+            font-size: 1rem;
+            margin: 0;
+            flex: 1;
+        }
+
+        .course-progress-header {
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .course-progress-header .progress-bar {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-progress-header .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .course-progress-header p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .curriculum-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .curriculum-section {
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .section-header {
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            background: var(--white);
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: var(--gray-50);
+        }
+
+        .section-header .section-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 0.5rem;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .section-header h4 {
+            flex: 1;
+            font-size: 0.9375rem;
+            margin: 0;
+        }
+
+        .section-header .section-meta {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .section-header .chevron {
+            color: var(--gray-400);
+            transition: transform 0.3s;
+        }
+
+        .section-header.active .chevron {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.show {
+            display: block;
+        }
+
+        .lesson-item {
+            padding: 0.875rem 1.25rem 0.875rem 3.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .lesson-item:hover {
+            background: var(--gray-50);
+        }
+
+        .lesson-item.active {
+            background: rgba(10, 26, 255, 0.05);
+            border-left-color: var(--primary);
+        }
+
+        .lesson-item.completed .lesson-check {
+            background: var(--accent-green);
+            color: var(--white);
+        }
+
+        .lesson-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.625rem;
+            flex-shrink: 0;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-info h5 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0 0 0.125rem;
+            color: var(--gray-700);
+        }
+
+        .lesson-info span {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .lesson-type {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 360px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-container {
+            position: relative;
+            background: #000;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder {
+            color: var(--white);
+            text-align: center;
+        }
+
+        .video-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .video-placeholder p {
+            font-size: 1.125rem;
+            opacity: 0.7;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.75rem;
+            padding-left: 6px;
+            transition: transform 0.3s;
+        }
+
+        .play-overlay:hover .play-btn {
+            transform: scale(1.1);
+        }
+
+        .lesson-content {
+            flex: 1;
+            background: var(--white);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-header h1 {
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem;
+        }
+
+        .lesson-header p {
+            color: var(--gray-500);
+            margin: 0;
+            font-size: 0.9375rem;
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .lesson-nav .btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resources-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .resources-section h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-item i {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .resource-item span {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .resource-item a {
+            color: var(--primary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .learning-sidebar {
+                width: 100%;
+                position: fixed;
+                left: -100%;
+                transition: left 0.3s;
+                z-index: 100;
+            }
+
+            .learning-sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 99;
+            width: 44px;
+            height: 44px;
+            background: var(--white);
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+    <div class="learning-layout">
+        <!-- Sidebar -->
+        <aside class="learning-sidebar" id="learningSidebar">
+            <div class="sidebar-header">
+                <a href="my-courses.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+                <h3>Digital Marketing Mastery</h3>
+            </div>
+
+            <div class="course-progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <p>16 of 24 lessons completed (65%)</p>
+            </div>
+
+            <div class="curriculum-list">
+                <!-- Section 1 -->
+                <div class="curriculum-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <div class="section-icon"><i class="fas fa-check"></i></div>
+                        <h4>1. Introduction to Digital Marketing</h4>
+                        <span class="section-meta">4/4</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="section-content">
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>What is Digital Marketing?</h5><span>5:30</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>The Digital Marketing Landscape</h5><span>8:15</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Key Concepts & Terminology</h5><span>6:45</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Quiz: Introduction</h5><span>10 questions</span>
+                            </div>
+                            <i class="fas fa-question-circle lesson-type"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="curriculum-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <div class="section-icon"><i class="fas fa-check"></i></div>
+                        <h4>2. Content Marketing</h4>
+                        <span class="section-meta">5/5</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="section-content">
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Content Strategy Basics</h5><span>10:20</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Creating Engaging Content</h5><span>12:00</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Content Distribution</h5><span>8:30</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Measuring Content Performance</h5><span>7:45</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Assignment: Create a Content Plan</h5><span>Project</span>
+                            </div>
+                            <i class="fas fa-file-alt lesson-type"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 - Current -->
+                <div class="curriculum-section">
+                    <div class="section-header active" onclick="toggleSection(this)">
+                        <div class="section-icon" style="background: rgba(10,26,255,0.1); color: var(--primary);">3
+                        </div>
+                        <h4>3. SEO Fundamentals</h4>
+                        <span class="section-meta">4/6</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="section-content show">
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Introduction to SEO</h5><span>9:15</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Keyword Research</h5><span>15:30</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>On-Page SEO</h5><span>12:45</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item completed">
+                            <div class="lesson-check"><i class="fas fa-check"></i></div>
+                            <div class="lesson-info">
+                                <h5>Technical SEO Basics</h5><span>11:20</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item active">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>Link Building Strategies</h5><span>14:00</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>SEO Tools & Analytics</h5><span>10:30</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="curriculum-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <div class="section-icon">4</div>
+                        <h4>4. Social Media Marketing</h4>
+                        <span class="section-meta">0/5</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="section-content">
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>Social Media Strategy</h5><span>11:00</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>Instagram Marketing</h5><span>13:30</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>Facebook & Meta Ads</h5><span>16:00</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>TikTok for Business</h5><span>9:45</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                        <div class="lesson-item">
+                            <div class="lesson-check"></div>
+                            <div class="lesson-info">
+                                <h5>LinkedIn Marketing</h5><span>8:20</span>
+                            </div>
+                            <i class="fas fa-play-circle lesson-type"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Player -->
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Link Building Strategies</p>
+                </div>
+                <div class="play-overlay" onclick="playVideo()">
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="lesson-content">
+                <div class="lesson-header">
+                    <div>
+                        <h1>Link Building Strategies</h1>
+                        <p>Section 3: SEO Fundamentals • Lesson 5 of 6</p>
+                    </div>
+                    <div class="lesson-actions">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-bookmark"></i> Save</button>
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+
+                <div class="lesson-description">
+                    <h3>About this lesson</h3>
+                    <p>In this lesson, you'll learn effective link building strategies to improve your website's
+                        authority and search engine rankings. We'll cover various techniques including guest posting,
+                        broken link building, and creating linkable assets.</p>
+
+                    <h4>What you'll learn:</h4>
+                    <ul>
+                        <li>Understanding the importance of backlinks</li>
+                        <li>White-hat vs black-hat link building</li>
+                        <li>Guest posting strategies</li>
+                        <li>Creating linkable content</li>
+                        <li>Outreach best practices</li>
+                    </ul>
+                </div>
+
+                <div class="resources-section">
+                    <h3>Lesson Resources</h3>
+                    <div class="resource-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Link Building Checklist.pdf</span>
+                        <a href="#">Download</a>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-file-excel"></i>
+                        <span>Outreach Template.xlsx</span>
+                        <a href="#">Download</a>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-link"></i>
+                        <span>Recommended Tools</span>
+                        <a href="#">View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="lesson-nav">
+                <button class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i>
+                    Previous: Technical SEO Basics
+                </button>
+                <button class="btn btn-primary" onclick="completeLesson()">
+                    Complete & Continue
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        let currentCourse = null;
+        let courseLessons = [];
+        let completedLessonIds = new Set();
+        let activeLesson = null;
+
+        function toggleSection(header) {
+            header.classList.toggle('active');
+            const content = header.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('learningSidebar').classList.toggle('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Require user login
+            const user = await requireAuth();
+            if (!user) return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+
+            if (!courseId) {
+                alert('No course selected.');
+                window.location.href = 'my-courses.html';
+                return;
+            }
+
+            // Fetch course details
+            currentCourse = await fetchCourseById(courseId);
+            if (!currentCourse) {
+                alert('Course not found.');
+                window.location.href = 'my-courses.html';
+                return;
+            }
+
+            // Update course title
+            const courseTitleElem = document.querySelector('.sidebar-header h3');
+            if (courseTitleElem) courseTitleElem.textContent = currentCourse.title;
+
+            // Fetch lessons
+            courseLessons = await fetchCourseLessons(courseId);
+
+            // Fetch progress
+            const { data: progressList, error } = await window.mawjaSupabase
+                .from('progress')
+                .select('lesson_id')
+                .eq('user_id', user.id)
+                .eq('course_id', courseId)
+                .eq('completed', true);
+
+            if (!error && progressList) {
+                completedLessonIds = new Set(progressList.map(p => p.lesson_id));
+            }
+
+            // Render syllabus sidebar
+            renderSyllabus();
+
+            // Set active lesson (first uncompleted or first overall)
+            let defaultActive = courseLessons.find(l => !completedLessonIds.has(l.id)) || courseLessons[0];
+            if (defaultActive) {
+                selectLesson(defaultActive.id);
+            } else {
+                // No lessons
+                const mainContent = document.querySelector('.main-content');
+                if (mainContent) {
+                    mainContent.innerHTML = `
+                        <div style="text-align:center;padding:5rem;color:var(--gray-500);">
+                            <i class="fas fa-video-slash fa-4x" style="margin-bottom:1rem;"></i>
+                            <h3>No lessons added yet</h3>
+                            <p>This course doesn't have any lessons published yet.</p>
+                            <a href="my-courses.html" class="btn btn-primary" style="margin-top:1rem;display:inline-block;">Back to My Courses</a>
+                        </div>
+                    `;
+                }
+            }
+
+            // Bind Navigation events
+            const completeBtn = document.querySelector('.lesson-nav button.btn-primary');
+            if (completeBtn) {
+                completeBtn.removeAttribute('onclick'); // remove static onclick
+                completeBtn.addEventListener('click', handleCompleteAndContinue);
+            }
+
+            const prevBtn = document.querySelector('.lesson-nav button.btn-outline');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', handlePreviousLesson);
+            }
+        });
+
+        function renderSyllabus() {
+            const listContainer = document.querySelector('.curriculum-list');
+            if (!listContainer) return;
+
+            // Group lessons by section_name
+            const sections = {};
+            courseLessons.forEach(lesson => {
+                const sectionName = lesson.section_name || 'Introduction';
+                if (!sections[sectionName]) {
+                    sections[sectionName] = [];
+                }
+                sections[sectionName].push(lesson);
+            });
+
+            // Update overall progress bar
+            const totalLessons = courseLessons.length;
+            const completedCount = completedLessonIds.size;
+            const progressPercent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+
+            const progressFill = document.querySelector('.course-progress-header .progress-fill');
+            const progressText = document.querySelector('.course-progress-header p');
+            if (progressFill) progressFill.style.width = `${progressPercent}%`;
+            if (progressText) progressText.textContent = `${completedCount} of ${totalLessons} lessons completed (${progressPercent}%)`;
+
+            // Render section blocks
+            let sectionIndex = 1;
+            listContainer.innerHTML = Object.entries(sections).map(([name, lessons]) => {
+                const completedInSection = lessons.filter(l => completedLessonIds.has(l.id)).length;
+                const isSectionActive = activeLesson && lessons.some(l => l.id === activeLesson.id);
+
+                const lessonsHTML = lessons.map(lesson => {
+                    const isCompleted = completedLessonIds.has(lesson.id);
+                    const isActive = activeLesson && lesson.id === activeLesson.id;
+                    
+                    const completedClass = isCompleted ? 'completed' : '';
+                    const activeClass = isActive ? 'active' : '';
+                    const checkIcon = isCompleted ? '<i class="fas fa-check"></i>' : '';
+                    const iconClass = lesson.is_free ? 'fa-play-circle' : 'fa-lock';
+
+                    return `
+                        <div class="lesson-item ${completedClass} ${activeClass}" onclick="selectLesson('${lesson.id}')">
+                            <div class="lesson-check">${checkIcon}</div>
+                            <div class="lesson-info">
+                                <h5>${lesson.title}</h5>
+                                <span>${lesson.duration_minutes || 0} min</span>
+                            </div>
+                            <i class="fas ${iconClass} lesson-type"></i>
+                        </div>
+                    `;
+                }).join('');
+
+                const headerActive = isSectionActive ? 'active' : '';
+                const showClass = isSectionActive ? 'show' : '';
+
+                return `
+                    <div class="curriculum-section ${headerActive}">
+                        <div class="section-header ${headerActive}" onclick="toggleSection(this)">
+                            <div class="section-icon"><i class="fas fa-book"></i></div>
+                            <h4>${sectionIndex++}. ${name}</h4>
+                            <span class="section-meta">${completedInSection}/${lessons.length}</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="section-content ${showClass}">
+                            ${lessonsHTML}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectLesson(lessonId) {
+            activeLesson = courseLessons.find(l => l.id === lessonId);
+            if (!activeLesson) return;
+
+            // Re-render sidebar active state
+            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+            // Render details
+            const videoPlaceholderName = document.querySelector('.video-placeholder p');
+            const videoContainer = document.querySelector('.video-container');
+            const lessonTitle = document.querySelector('.lesson-header h1');
+            const lessonMeta = document.querySelector('.lesson-header p');
+            const lessonDesc = document.querySelector('.lesson-description');
+            const resourcesSec = document.querySelector('.resources-section');
+
+            if (videoPlaceholderName) videoPlaceholderName.textContent = activeLesson.title;
+            if (lessonTitle) lessonTitle.textContent = activeLesson.title;
+            if (lessonMeta) {
+                lessonMeta.textContent = `${activeLesson.section_name || 'Introduction'} • ${activeLesson.duration_minutes || 0} minutes`;
+            }
+            if (lessonDesc) {
+                lessonDesc.innerHTML = `
+                    <h3>About this lesson</h3>
+                    <p>${activeLesson.description || 'No description provided for this lesson.'}</p>
+                `;
+            }
+
+            if (resourcesSec) {
+                // If there's a video_url, we can display a play button, else just text
+                if (activeLesson.video_url) {
+                    resourcesSec.innerHTML = `
+                        <h3>Lesson Resources</h3>
+                        <div class="resource-item">
+                            <i class="fas fa-video"></i>
+                            <span>Watch video lecture</span>
+                            <a href="${activeLesson.video_url}" target="_blank">Watch External Link</a>
+                        </div>
+                    `;
+                } else {
+                    resourcesSec.innerHTML = `
+                        <h3>Lesson Resources</h3>
+                        <p style="color:var(--gray-500);font-size:0.9rem;">No resources attached to this lesson.</p>
+                    `;
+                }
+            }
+
+            // Sync active state in sidebar UI
+            renderSyllabus();
+            
+            // Adjust back button link in sidebar header
+            const backBtn = document.querySelector('.sidebar-header .back-btn');
+            if (backBtn && currentCourse) {
+                backBtn.href = `course-detail.html?id=${currentCourse.id}`;
+            }
+        }
+
+        function playVideo() {
+            if (activeLesson && activeLesson.video_url) {
+                window.open(activeLesson.video_url, '_blank');
+            } else {
+                alert('No video URL set for this lesson.');
+            }
+        }
+
+        async function handleCompleteAndContinue() {
+            if (!activeLesson || !currentCourse) return;
+
+            const btn = document.querySelector('.lesson-nav button.btn-primary');
+            setButtonLoading(btn, true);
+
+            const res = await markLessonComplete(currentCourse.id, activeLesson.id);
+
+            setButtonLoading(btn, false);
+
+            if (res.success) {
+                completedLessonIds.add(activeLesson.id);
+                renderSyllabus();
+
+                // Find next lesson
+                const currentIndex = courseLessons.findIndex(l => l.id === activeLesson.id);
+                if (currentIndex >= 0 && currentIndex < courseLessons.length - 1) {
+                    const nextLesson = courseLessons[currentIndex + 1];
+                    selectLesson(nextLesson.id);
+                } else {
+                    alert('🎉 Congratulations! You have completed this entire course!');
+                    window.location.href = `my-courses.html`;
+                }
+            } else {
+                alert('Error updating progress: ' + res.error);
+            }
+        }
+
+        function handlePreviousLesson() {
+            if (!activeLesson) return;
+            const currentIndex = courseLessons.findIndex(l => l.id === activeLesson.id);
+            if (currentIndex > 0) {
+                const prevLesson = courseLessons[currentIndex - 1];
+                selectLesson(prevLesson.id);
+            } else {
+                alert('You are already on the first lesson.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact MAWJA - Get in touch with our team for support, questions or partnerships.">
+    <title>Contact Us - MAWJA</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Contact Us - MAWJA">
+    <meta property="og:description" content="Get in touch with our team for support, questions or partnerships.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 1.5rem;
+        }
+
+        .contact-info-card h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info-card>p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item h5 {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9375rem;
+            margin: 0;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .contact-social a:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .contact-form-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-card>p {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 968px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="instructor.html">Become Formateur</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="instructor.html">Become Formateur</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get in <span class="text-gradient">Touch</span></h1>
+            <p>Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info-card">
+                    <h3>Contact Information</h3>
+                    <p>Fill out the form and our team will get back to you within 24 hours.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h5>Email</h5>
+                            <p>hello@mawja.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>+213 555 123 456</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h5>Location</h5>
+                            <p>Algiers, Algeria<br>North Africa</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>Sunday - Thursday<br>9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <p>We'll get back to you as soon as possible.</p>
+
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="first-name">First Name *</label>
+                                <input type="text" id="first-name" class="form-input" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="last-name">Last Name *</label>
+                                <input type="text" id="last-name" class="form-input" placeholder="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <select id="subject" class="form-input" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="courses">Course Questions</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="instructor">Instructor Application</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message *</label>
+                            <textarea id="message" class="form-textarea" placeholder="How can we help you?"
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
+                <p>Find quick answers to common questions.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item"
+                    style="background: var(--white); border-radius: 0.75rem; margin-bottom: 1rem; overflow: hidden;">
+                    <div class="faq-question"
+                        style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                        How do I enroll in a course?
+                        <i class="fas fa-chevron-down" style="color: var(--gray-400);"></i>
+                    </div>
+                    <div style="padding: 0 1.5rem 1.5rem; color: var(--gray-600);">
+                        Simply browse our courses, click on the one you're interested in, and click "Enroll Now". You
+                        can pay securely with credit card or other payment methods.
+                    </div>
+                </div>
+
+                <div class="faq-item"
+                    style="background: var(--white); border-radius: 0.75rem; margin-bottom: 1rem; overflow: hidden;">
+                    <div class="faq-question"
+                        style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                        Do I get a certificate after completing a course?
+                        <i class="fas fa-chevron-down" style="color: var(--gray-400);"></i>
+                    </div>
+                    <div style="padding: 0 1.5rem 1.5rem; color: var(--gray-600);">
+                        Yes! Upon completing any course, you'll receive a certificate of completion that you can share
+                        on LinkedIn or add to your CV.
+                    </div>
+                </div>
+
+                <div class="faq-item"
+                    style="background: var(--white); border-radius: 0.75rem; margin-bottom: 1rem; overflow: hidden;">
+                    <div class="faq-question"
+                        style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                        What if I'm not satisfied with a course?
+                        <i class="fas fa-chevron-down" style="color: var(--gray-400);"></i>
+                    </div>
+                    <div style="padding: 0 1.5rem 1.5rem; color: var(--gray-600);">
+                        We offer a 30-day money-back guarantee on all courses. If you're not satisfied, just contact us
+                        and we'll process your refund.
+                    </div>
+                </div>
+
+                <div class="faq-item"
+                    style="background: var(--white); border-radius: 0.75rem; margin-bottom: 1rem; overflow: hidden;">
+                    <div class="faq-question"
+                        style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                        Can I access courses on mobile?
+                        <i class="fas fa-chevron-down" style="color: var(--gray-400);"></i>
+                    </div>
+                    <div style="padding: 0 1.5rem 1.5rem; color: var(--gray-600);">
+                        Absolutely! MAWJA is fully responsive and works on all devices - desktop, tablet, and mobile.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+                    <p>Empowering the next generation with practical, job-ready skills.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="#">Learning Paths</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="instructor.html">Become Formateur</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MAWJA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const name = (document.getElementById('name') || document.querySelector('input[type="text"]'))?.value || '';
+                    const email = (document.getElementById('email') || document.querySelector('input[type="email"]'))?.value || '';
+                    const subject = (document.getElementById('subject'))?.value || 'General Inquiry';
+                    const message = (document.getElementById('message') || document.querySelector('textarea'))?.value || '';
+
+                    const btn = form.querySelector('button[type="submit"]');
+                    if (btn) setButtonLoading(btn, true);
+
+                    const res = await sendContactMessage(name, email, subject, message);
+
+                    if (btn) setButtonLoading(btn, false);
+
+                    if (res.success) {
+                        alert('Thank you! Your message has been saved in Supabase.');
+                        form.reset();
+                    } else {
+                        alert('Error sending message: ' + (res.error || 'Unknown error'));
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

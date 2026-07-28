@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Certificates - View and download your earned certificates on MAWJA.">
+    <title>My Certificates - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--gray-50);
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .certificate-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .certificate-preview {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 2rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .certificate-preview::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 0.5rem;
+        }
+
+        .certificate-badge {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .certificate-preview h3 {
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-preview p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        .certificate-details {
+            padding: 1.5rem;
+        }
+
+        .certificate-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .certificate-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .certificate-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .certificate-actions .btn {
+            flex: 1;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop"
+                        alt="User" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 500; color: var(--gray-700);">Ahmed</span>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h5>Learning</h5>
+                    <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="my-courses.html" class="sidebar-link"><i class="fas fa-book"></i> My Courses</a>
+                    <a href="wishlist.html" class="sidebar-link"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="certificates.html" class="sidebar-link active"><i class="fas fa-certificate"></i>
+                        Certificates</a>
+                </div>
+                <div class="sidebar-section">
+                    <h5>Account</h5>
+                    <a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+                    <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                <div class="sidebar-section">
+                    <a href="login.html" class="sidebar-link" style="color: var(--accent-pink);"><i
+                            class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="page-title">My Certificates</h1>
+            <p class="page-subtitle">Your earned achievements and certifications</p>
+
+            <div class="certificates-grid">
+                <!-- Certificate 1 -->
+                <div class="certificate-card">
+                    <div class="certificate-preview">
+                        <div class="certificate-badge"><i class="fas fa-award"></i></div>
+                        <h3>Certificate of Completion</h3>
+                        <p>Python Programming Bootcamp</p>
+                    </div>
+                    <div class="certificate-details">
+                        <div class="certificate-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 15, 2024</span>
+                            <span><i class="fas fa-clock"></i> 30 hours</span>
+                            <span><i class="fas fa-check-circle" style="color: var(--accent-green);"></i>
+                                Verified</span>
+                        </div>
+                        <div class="certificate-actions">
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Download</button>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More certificates placeholder -->
+                <div class="certificate-card" style="opacity: 0.6;">
+                    <div class="certificate-preview"
+                        style="background: linear-gradient(135deg, var(--gray-400), var(--gray-500));">
+                        <div class="certificate-badge"
+                            style="background: linear-gradient(135deg, var(--gray-300), var(--gray-400));"><i
+                                class="fas fa-lock"></i></div>
+                        <h3>Complete More Courses</h3>
+                        <p>Earn more certificates</p>
+                    </div>
+                    <div class="certificate-details">
+                        <p style="color: var(--gray-500); text-align: center; margin: 0;">Complete courses to earn
+                            certificates that showcase your skills.</p>
+                        <div class="certificate-actions" style="margin-top: 1rem;">
+                            <a href="courses.html" class="btn btn-primary btn-sm" style="width: 100%;"><i
+                                    class="fas fa-search"></i> Browse Courses</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Require user login
+            const user = await requireAuth();
+            if (!user) return;
+
+            const grid = document.querySelector('.certificates-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:2rem;"><i class="fas fa-spinner fa-spin"></i> Loading certificates...</p>';
+
+            const enrollments = await getMyEnrollments();
+            
+            // Filter to get only completed enrollments
+            const completedEnrollments = [];
+            for (const e of enrollments) {
+                const progress = await getCourseProgress(e.course_id);
+                if (progress === 100) {
+                    completedEnrollments.push(e);
+                }
+            }
+
+            if (completedEnrollments.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1; width: 100%;">
+                        <i class="fas fa-certificate"></i>
+                        <h3>No certificates earned yet</h3>
+                        <p>Complete a course 100% to unlock your official verified certificate!</p>
+                        <a href="my-courses.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Go to My Courses</a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = completedEnrollments.map(e => {
+                const course = e.courses;
+                if (!course) return '';
+                const completionDate = e.completed_at ? new Date(e.completed_at).toLocaleDateString() : new Date().toLocaleDateString();
+
+                return `
+                    <div class="certificate-card">
+                        <div class="certificate-preview">
+                            <div class="certificate-badge"><i class="fas fa-award"></i></div>
+                            <h3>Certificate of Completion</h3>
+                            <p>${course.title}</p>
+                        </div>
+                        <div class="certificate-details">
+                            <div class="certificate-meta">
+                                <span><i class="fas fa-calendar"></i> ${completionDate}</span>
+                                <span><i class="fas fa-clock"></i> ${course.duration_hours || 0} hours</span>
+                                <span><i class="fas fa-check-circle" style="color: var(--accent-green);"></i> Verified</span>
+                            </div>
+                            <div class="certificate-actions">
+                                <button class="btn btn-primary btn-sm" onclick="alert('Downloading Certificate PDF (Demo)...')"><i class="fas fa-download"></i> Download</button>
+                                <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(window.location.origin + '/verify-certificate.html?id=' + '${e.id}'); alert('Certificate verification link copied to clipboard!')"><i class="fas fa-share-alt"></i> Share</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+</html>

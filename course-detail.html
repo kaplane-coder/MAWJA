@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Complete Digital Marketing Mastery - Learn SEO, social media, Google Ads, and content strategy at MAWJA.">
+    <title>Digital Marketing Mastery - MAWJA</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Complete Digital Marketing Mastery - MAWJA">
+    <meta property="og:description" content="Learn SEO, social media, Google Ads, and content strategy at MAWJA.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .course-detail-header {
+            background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+            padding: calc(80px + 4rem) 0 4rem;
+            color: var(--white);
+        }
+
+        .course-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .course-detail-info h1 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .course-detail-info .course-category {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--secondary);
+            padding: 0.25rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-detail-info>p {
+            color: var(--gray-300);
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-meta-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: var(--gray-300);
+            font-size: 0.875rem;
+        }
+
+        .course-meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-meta-info i {
+            color: var(--secondary);
+        }
+
+        .course-sidebar {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            position: sticky;
+            top: 100px;
+        }
+
+        .course-preview {
+            position: relative;
+        }
+
+        .course-preview img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .price-tag span {
+            font-size: 1rem;
+            color: var(--gray-500);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+            font-weight: 400;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .course-includes {
+            margin-top: 1.5rem;
+        }
+
+        .course-includes h5 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-includes li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .course-includes i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .course-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 2rem;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .curriculum-section {
+            margin-bottom: 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .curriculum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--gray-50);
+            cursor: pointer;
+        }
+
+        .curriculum-header h4 {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .curriculum-header span {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .curriculum-lessons {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .curriculum-section.open .curriculum-lessons {
+            max-height: 500px;
+            padding: 1rem 1.5rem;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-item i {
+            color: var(--gray-400);
+            margin-right: 1rem;
+            width: 20px;
+        }
+
+        .lesson-item span {
+            flex: 1;
+            color: var(--gray-600);
+        }
+
+        .lesson-item .duration {
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        .instructor-card {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--gray-50);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .instructor-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .instructor-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .instructor-info .title {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .instructor-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .instructor-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .course-detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .course-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="instructor.html">Become Formateur</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="instructor.html">Become Formateur</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Course Header -->
+    <section class="course-detail-header">
+        <div class="container">
+            <div class="course-detail-layout">
+                <div class="course-detail-info">
+                    <span class="course-category">Digital Marketing</span>
+                    <h1>Complete Digital Marketing Mastery</h1>
+                    <p>Learn SEO, social media marketing, Google Ads, content strategy and analytics to become a
+                        complete digital marketer. Build real campaigns and grow any business online.</p>
+                    <div class="course-meta-info">
+                        <span><i class="fas fa-user-graduate"></i> 2,500+ students</span>
+                        <span><i class="fas fa-star"></i> 4.9 (348 reviews)</span>
+                        <span><i class="fas fa-clock"></i> 24 hours</span>
+                        <span><i class="fas fa-signal"></i> Beginner</span>
+                        <span><i class="fas fa-globe"></i> English</span>
+                    </div>
+                </div>
+                <div class="course-sidebar">
+                    <div class="course-preview">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop"
+                            alt="Course Preview">
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="sidebar-content">
+                        <div class="price-tag">$49.99 <span>$199.99</span></div>
+                        <a href="checkout.html" class="btn btn-primary btn-lg enroll-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            Enroll Now
+                        </a>
+                        <button class="btn btn-secondary enroll-btn">Add to Wishlist</button>
+                        <p style="text-align: center; color: var(--gray-500); font-size: 0.875rem;">30-Day Money-Back
+                            Guarantee</p>
+                        <div class="course-includes">
+                            <h5>This course includes:</h5>
+                            <ul>
+                                <li><i class="fas fa-video"></i> 24 hours of video content</li>
+                                <li><i class="fas fa-file-alt"></i> 15 downloadable resources</li>
+                                <li><i class="fas fa-mobile-alt"></i> Access on mobile and TV</li>
+                                <li><i class="fas fa-infinity"></i> Lifetime access</li>
+                                <li><i class="fas fa-certificate"></i> Certificate of completion</li>
+                                <li><i class="fas fa-tasks"></i> 12 practical projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 800px;">
+                <!-- Tabs -->
+                <div class="course-tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="curriculum">Curriculum</button>
+                    <button class="tab-btn" data-tab="instructor">Instructor</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div class="tab-panel active" id="overview">
+                    <h3 style="margin-bottom: 1rem;">What You'll Learn</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Master SEO fundamentals and advanced techniques
+                        </div>
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Create and manage Google Ads campaigns</div>
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Build effective social media strategies</div>
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Develop content marketing plans that convert
+                        </div>
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Analyze data with Google Analytics</div>
+                        <div style="display: flex; gap: 0.75rem; color: var(--gray-600);"><i class="fas fa-check"
+                                style="color: var(--accent-green);"></i> Email marketing automation mastery</div>
+                    </div>
+
+                    <h3 style="margin-bottom: 1rem;">Course Description</h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">This comprehensive digital marketing course
+                        is designed to take you from beginner to professional. Whether you're looking to start a career
+                        in digital marketing, grow your own business, or become a freelance marketer, this course has
+                        everything you need.</p>
+                    <p style="color: var(--gray-600); margin-bottom: 2rem;">You'll learn through hands-on projects,
+                        real-world case studies, and practical exercises. By the end of this course, you'll have the
+                        skills and confidence to run complete digital marketing campaigns for any business.</p>
+
+                    <h3 style="margin-bottom: 1rem;">Requirements</h3>
+                    <ul style="color: var(--gray-600); padding-left: 1.5rem; margin-bottom: 2rem;">
+                        <li style="margin-bottom: 0.5rem;">No prior marketing experience required</li>
+                        <li style="margin-bottom: 0.5rem;">Basic computer skills and internet access</li>
+                        <li style="margin-bottom: 0.5rem;">Willingness to learn and practice</li>
+                    </ul>
+
+                    <h3 style="margin-bottom: 1rem;">Who This Course Is For</h3>
+                    <ul style="color: var(--gray-600); padding-left: 1.5rem;">
+                        <li style="margin-bottom: 0.5rem;">Complete beginners wanting to start a marketing career</li>
+                        <li style="margin-bottom: 0.5rem;">Business owners looking to grow their online presence</li>
+                        <li style="margin-bottom: 0.5rem;">Freelancers wanting to offer marketing services</li>
+                        <li style="margin-bottom: 0.5rem;">Students preparing for the job market</li>
+                    </ul>
+                </div>
+
+                <!-- Curriculum Tab -->
+                <div class="tab-panel" id="curriculum">
+                    <h3 style="margin-bottom: 1.5rem;">Course Curriculum</h3>
+                    <p style="color: var(--gray-500); margin-bottom: 1.5rem;">8 sections • 64 lectures • 24h total
+                        length</p>
+
+                    <div class="curriculum-section open">
+                        <div class="curriculum-header" onclick="this.parentElement.classList.toggle('open')">
+                            <h4><i class="fas fa-chevron-down"></i> Section 1: Introduction to Digital Marketing</h4>
+                            <span>5 lectures • 45 min</span>
+                        </div>
+                        <div class="curriculum-lessons">
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Welcome to the
+                                    Course</span><span class="duration">5:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>What is Digital
+                                    Marketing?</span><span class="duration">10:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>The Digital Marketing
+                                    Landscape</span><span class="duration">12:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Setting Your
+                                    Goals</span><span class="duration">8:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Course Overview &
+                                    Resources</span><span class="duration">10:00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="curriculum-section">
+                        <div class="curriculum-header" onclick="this.parentElement.classList.toggle('open')">
+                            <h4><i class="fas fa-chevron-down"></i> Section 2: SEO Fundamentals</h4>
+                            <span>10 lectures • 3h 20min</span>
+                        </div>
+                        <div class="curriculum-lessons">
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>What is SEO?</span><span
+                                    class="duration">15:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Keyword Research
+                                    Mastery</span><span class="duration">25:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>On-Page SEO
+                                    Techniques</span><span class="duration">30:00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="curriculum-section">
+                        <div class="curriculum-header" onclick="this.parentElement.classList.toggle('open')">
+                            <h4><i class="fas fa-chevron-down"></i> Section 3: Social Media Marketing</h4>
+                            <span>12 lectures • 4h</span>
+                        </div>
+                        <div class="curriculum-lessons">
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Social Media
+                                    Strategy</span><span class="duration">20:00</span></div>
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Facebook & Instagram
+                                    Marketing</span><span class="duration">35:00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="curriculum-section">
+                        <div class="curriculum-header" onclick="this.parentElement.classList.toggle('open')">
+                            <h4><i class="fas fa-chevron-down"></i> Section 4: Google Ads</h4>
+                            <span>8 lectures • 3h</span>
+                        </div>
+                        <div class="curriculum-lessons">
+                            <div class="lesson-item"><i class="fas fa-play-circle"></i><span>Google Ads
+                                    Overview</span><span class="duration">15:00</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructor Tab -->
+                <div class="tab-panel" id="instructor">
+                    <h3 style="margin-bottom: 1.5rem;">Meet Your Instructor</h3>
+                    <div class="instructor-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop"
+                            alt="Instructor">
+                        <div class="instructor-info">
+                            <h4>Mohamed El Fassi</h4>
+                            <p class="title">Digital Marketing Expert & Consultant</p>
+                            <div class="instructor-stats">
+                                <span><i class="fas fa-star"></i> 4.9 Rating</span>
+                                <span><i class="fas fa-users"></i> 15,000+ Students</span>
+                                <span><i class="fas fa-play-circle"></i> 8 Courses</span>
+                            </div>
+                            <p style="color: var(--gray-600); font-size: 0.9375rem; margin: 0;">Mohamed has over 10
+                                years of experience in digital marketing, having worked with major brands and startups
+                                across North Africa and Europe. He's passionate about teaching practical, results-driven
+                                marketing strategies.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-panel" id="reviews">
+                    <h3 style="margin-bottom: 1.5rem;">Student Reviews</h3>
+                    <div style="display: flex; gap: 3rem; margin-bottom: 2rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; font-weight: 800; color: var(--gray-900);">4.9</div>
+                            <div style="color: var(--accent-orange);"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <div style="color: var(--gray-500); font-size: 0.875rem;">348 reviews</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card" style="margin-bottom: 1rem;">
+                        <div class="testimonial-author" style="margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+                                alt="Student" class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h5>Sarah M.</h5>
+                                <p>2 weeks ago</p>
+                            </div>
+                        </div>
+                        <p style="color: var(--gray-600); margin: 0;">This course exceeded my expectations! The
+                            instructor explains everything clearly and the practical projects really helped me
+                            understand how to apply what I learned. I've already started freelancing as a digital
+                            marketer.</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-author" style="margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                                alt="Student" class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h5>Ahmed K.</h5>
+                                <p>1 month ago</p>
+                            </div>
+                        </div>
+                        <p style="color: var(--gray-600); margin: 0;">Best digital marketing course I've taken! The SEO
+                            section alone was worth the price. Mohamed is an excellent teacher who makes complex topics
+                            easy to understand.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+                    <p>Empowering the next generation with practical, job-ready skills.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="#">Learning Paths</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="instructor.html">Become Formateur</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MAWJA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+
+            if (courseId) {
+                const course = await fetchCourseById(courseId);
+                if (course) {
+                    const titleElem = document.querySelector('.course-detail-info h1');
+                    const descElem = document.querySelector('.course-detail-info > p');
+                    const catElem = document.querySelector('.course-detail-info .course-category');
+
+                    if (titleElem) titleElem.textContent = course.title;
+                    if (descElem) descElem.textContent = course.short_description || course.description;
+                    if (catElem) catElem.textContent = course.category;
+
+                    // Fetch and render dynamic syllabus lessons
+                    const lessons = await fetchCourseLessons(courseId);
+                    const curriculumContainer = document.querySelector('.curriculum-accordion');
+                    if (curriculumContainer && lessons && lessons.length > 0) {
+                        // Group by section
+                        const sections = {};
+                        lessons.forEach(l => {
+                            const sec = l.section_name || 'Course Content';
+                            if (!sections[sec]) sections[sec] = [];
+                            sections[sec].push(l);
+                        });
+
+                        let secIndex = 1;
+                        curriculumContainer.innerHTML = Object.entries(sections).map(([secName, secLessons]) => `
+                            <div class="accordion-item ${secIndex === 1 ? 'active' : ''}">
+                                <div class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+                                    <div class="header-title">
+                                        <i class="fas fa-chevron-right chevron"></i>
+                                        <span>Section ${secIndex++}: ${secName}</span>
+                                    </div>
+                                    <span class="header-meta">${secLessons.length} lessons</span>
+                                </div>
+                                <div class="accordion-content">
+                                    ${secLessons.map(l => `
+                                        <div class="lesson-row" style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--gray-100);">
+                                            <span><i class="fas fa-play-circle" style="color:var(--primary);margin-right:8px;"></i> ${l.title}</span>
+                                            <span style="color:var(--gray-500);font-size:0.85rem;">${l.duration_minutes || 0} min</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    // Check if user is already enrolled
+                    const enrolled = await isEnrolled(courseId);
+                    const enrollBtn = document.querySelector('.course-sidebar .btn-primary') || document.querySelector('.enroll-btn');
+                    if (enrollBtn) {
+                        if (enrolled) {
+                            enrollBtn.textContent = 'Go to Course Player 🚀';
+                            enrollBtn.href = `learn.html?id=${courseId}`;
+                        } else {
+                            enrollBtn.addEventListener('click', async (e) => {
+                                e.preventDefault();
+                                const res = await enrollInCourse(courseId);
+                                if (res.success) {
+                                    alert('🎉 Congratulations! You have successfully enrolled in this course.');
+                                    window.location.href = `learn.html?id=${courseId}`;
+                                } else {
+                                    alert(res.error || 'Please log in to enroll');
+                                    if (res.error?.includes('log in')) window.location.href = 'login.html';
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

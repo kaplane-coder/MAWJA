@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAWJA Settings - Manage your account preferences and security settings.">
+    <title>Settings - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--gray-50);
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .settings-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .settings-tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .settings-tab:hover {
+            border-color: var(--gray-200);
+        }
+
+        .settings-tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .settings-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .settings-card>p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+            font-size: 0.9375rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .toggle-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .toggle-info p {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: var(--gray-300);
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked+.toggle-slider {
+            background: var(--primary);
+        }
+
+        .toggle-switch input:checked+.toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        .danger-zone {
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .danger-zone h3 {
+            color: #DC2626;
+        }
+
+        .btn-danger {
+            background: #DC2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #B91C1C;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" style="position: relative; margin-right: 1rem; color: var(--gray-600);"><i
+                        class="fas fa-bell" style="font-size: 1.25rem;"></i></a>
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop"
+                        alt="User" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 500; color: var(--gray-700);">Ahmed</span>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h5>Learning</h5>
+                    <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="#" class="sidebar-link"><i class="fas fa-book"></i> My Courses</a>
+                    <a href="#" class="sidebar-link"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="#" class="sidebar-link"><i class="fas fa-certificate"></i> Certificates</a>
+                </div>
+                <div class="sidebar-section">
+                    <h5>Account</h5>
+                    <a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+                    <a href="settings.html" class="sidebar-link active"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#" class="sidebar-link"><i class="fas fa-credit-card"></i> Billing</a>
+                </div>
+                <div class="sidebar-section">
+                    <a href="login.html" class="sidebar-link" style="color: var(--accent-pink);"><i
+                            class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="page-title">Settings</h1>
+
+            <!-- Account Settings -->
+            <div class="settings-card" id="account-settings-card">
+                <h3>Account Information</h3>
+                <p>Update your personal account details.</p>
+                <form id="accountForm">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" readonly style="background: var(--gray-100); cursor: not-allowed;">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="avatarUrl">Avatar Image URL</label>
+                        <input type="url" id="avatarUrl" class="form-input" placeholder="https://images.unsplash.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="bio">Bio (About Me)</label>
+                        <textarea id="bio" class="form-textarea" placeholder="Tell us about yourself..." style="height: 100px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Password -->
+            <div class="settings-card">
+                <h3>Change Password</h3>
+                <p>Update your password to keep your account secure.</p>
+                <form id="passwordForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="new-password">New Password</label>
+                            <input type="password" id="new-password" class="form-input" placeholder="Enter new password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="confirm-password">Confirm New Password</label>
+                            <input type="password" id="confirm-password" class="form-input" placeholder="Confirm new password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Require user login
+            const user = await requireAuth();
+            if (!user) return;
+
+            const accountForm = document.getElementById('accountForm');
+            const passwordForm = document.getElementById('passwordForm');
+
+            // Load profile data into form inputs
+            async function loadSettings() {
+                const profile = await getUserProfile();
+                if (!profile) return;
+
+                document.getElementById('email').value = user.email;
+                document.getElementById('firstName').value = profile.first_name || '';
+                document.getElementById('lastName').value = profile.last_name || '';
+                document.getElementById('avatarUrl').value = profile.avatar_url || '';
+                document.getElementById('bio').value = profile.bio || '';
+            }
+
+            await loadSettings();
+
+            // Account info form submission
+            if (accountForm) {
+                accountForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = accountForm.querySelector('button[type="submit"]');
+                    setButtonLoading(btn, true);
+
+                    const first_name = document.getElementById('firstName').value.trim();
+                    const last_name = document.getElementById('lastName').value.trim();
+                    const avatar_url = document.getElementById('avatarUrl').value.trim();
+                    const bio = document.getElementById('bio').value.trim();
+
+                    const res = await updateUserProfile({
+                        first_name,
+                        last_name,
+                        avatar_url,
+                        bio
+                    });
+
+                    setButtonLoading(btn, false);
+
+                    if (res.success) {
+                        alert('🎉 Account information updated successfully!');
+                        await loadSettings();
+                    } else {
+                        alert('Error updating settings: ' + res.error);
+                    }
+                });
+            }
+
+            // Password change form submission
+            if (passwordForm) {
+                passwordForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const newPassword = document.getElementById('new-password').value;
+                    const confirmPassword = document.getElementById('confirm-password').value;
+
+                    if (newPassword !== confirmPassword) {
+                        alert('❌ Passwords do not match');
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        alert('❌ Password must be at least 6 characters long');
+                        return;
+                    }
+
+                    const btn = passwordForm.querySelector('button[type="submit"]');
+                    setButtonLoading(btn, true);
+
+                    const res = await updatePassword(newPassword);
+
+                    setButtonLoading(btn, false);
+
+                    if (res.success) {
+                        alert('🎉 Password updated successfully!');
+                        passwordForm.reset();
+                    } else {
+                        alert('Error updating password: ' + res.error);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+</html>

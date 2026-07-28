@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Wishlist - Save courses for later on MAWJA.">
+    <title>My Wishlist - MAWJA</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav {
+            padding: 0 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--gray-50);
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .wishlist-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-pink);
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: var(--accent-pink);
+            color: var(--white);
+        }
+
+        .wishlist-thumb {
+            height: 160px;
+        }
+
+        .wishlist-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wishlist-content {
+            padding: 1.25rem;
+        }
+
+        .wishlist-content .course-category {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .wishlist-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .wishlist-content p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .wishlist-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wishlist-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .wishlist-price span {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+            font-weight: 400;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--white);
+            border-radius: 1rem;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray-300);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop"
+                        alt="User" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 500; color: var(--gray-700);">Ahmed</span>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h5>Learning</h5>
+                    <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="my-courses.html" class="sidebar-link"><i class="fas fa-book"></i> My Courses</a>
+                    <a href="wishlist.html" class="sidebar-link active"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="certificates.html" class="sidebar-link"><i class="fas fa-certificate"></i> Certificates</a>
+                </div>
+                <div class="sidebar-section">
+                    <h5>Account</h5>
+                    <a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+                    <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                <div class="sidebar-section">
+                    <a href="login.html" class="sidebar-link" style="color: var(--accent-pink);"><i
+                            class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="page-title">My Wishlist</h1>
+            <p class="page-subtitle">Courses you've saved for later</p>
+
+            <div class="wishlist-grid">
+                <!-- Course 1 -->
+                <div class="wishlist-card">
+                    <button class="remove-btn" title="Remove from wishlist"><i class="fas fa-heart"></i></button>
+                    <div class="wishlist-thumb">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=200&fit=crop"
+                            alt="AI Course">
+                    </div>
+                    <div class="wishlist-content">
+                        <span class="course-category">Programming & AI</span>
+                        <h4>AI & Machine Learning Basics</h4>
+                        <p>Introduction to AI, Python for ML, and building AI projects.</p>
+                        <div class="wishlist-meta">
+                            <span class="wishlist-price">$59.99 <span>$199.99</span></span>
+                            <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="wishlist-card">
+                    <button class="remove-btn" title="Remove from wishlist"><i class="fas fa-heart"></i></button>
+                    <div class="wishlist-thumb">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=200&fit=crop"
+                            alt="Social Media">
+                    </div>
+                    <div class="wishlist-content">
+                        <span class="course-category">Digital Marketing</span>
+                        <h4>Social Media Marketing Pro</h4>
+                        <p>Master Instagram, TikTok, and Facebook marketing.</p>
+                        <div class="wishlist-meta">
+                            <span class="wishlist-price">$39.99 <span>$149.99</span></span>
+                            <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="wishlist-card">
+                    <button class="remove-btn" title="Remove from wishlist"><i class="fas fa-heart"></i></button>
+                    <div class="wishlist-thumb">
+                        <img src="https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=400&h=200&fit=crop"
+                            alt="Graphic Design">
+                    </div>
+                    <div class="wishlist-content">
+                        <span class="course-category">Design & Creative</span>
+                        <h4>Graphic Design for Beginners</h4>
+                        <p>Learn Adobe Photoshop and Illustrator.</p>
+                        <div class="wishlist-meta">
+                            <span class="wishlist-price">$49.99 <span>$179.99</span></span>
+                            <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Require user login
+            const user = await requireAuth();
+            if (!user) return;
+
+            const grid = document.querySelector('.wishlist-grid');
+
+            async function loadWishlist() {
+                if (!grid) return;
+                
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:2rem;"><i class="fas fa-spinner fa-spin"></i> Loading wishlist...</p>';
+                const wishlist = await getMyWishlist();
+
+                if (wishlist.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1/-1; width: 100%;">
+                            <i class="fas fa-heart"></i>
+                            <h3>Your wishlist is empty</h3>
+                            <p>Explore courses and add your favorites to the wishlist!</p>
+                            <a href="courses.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Browse Courses</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = wishlist.map(item => {
+                    const course = item.courses;
+                    if (!course) return '';
+
+                    return `
+                        <div class="wishlist-card">
+                            <button class="remove-btn" title="Remove from wishlist" onclick="handleRemoveFromWishlist('${course.id}')"><i class="fas fa-heart"></i></button>
+                            <div class="wishlist-thumb">
+                                <img src="${course.thumbnail_url || 'img/logo.png'}" alt="${course.title}">
+                            </div>
+                            <div class="wishlist-content">
+                                <span class="course-category">${course.category}</span>
+                                <h4>${course.title}</h4>
+                                <p>${course.short_description || course.description?.substring(0, 80) + '...'}</p>
+                                <div class="wishlist-meta">
+                                    <span class="wishlist-price">$${course.price || 0}</span>
+                                    <a href="course-detail.html?id=${course.id}" class="btn btn-primary btn-sm">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Expose remove handler
+            window.handleRemoveFromWishlist = async function (courseId) {
+                const res = await removeFromWishlist(courseId);
+                if (res.success) {
+                    loadWishlist();
+                } else {
+                    alert('Error removing item from wishlist');
+                }
+            };
+
+            // Initial load
+            loadWishlist();
+        });
+    </script>
+</body>
+
+</html>

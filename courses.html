@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all MAWJA courses - Digital Marketing, UI/UX Design, Programming, AI, Freelancing and more.">
+    <title>All Courses - MAWJA</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="All Courses - MAWJA">
+    <meta property="og:description" content="Browse all MAWJA courses - Digital Marketing, UI/UX Design, Programming, AI, Freelancing and more.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .courses-page {
+            padding-top: 100px;
+        }
+
+        .courses-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        .filters-sidebar {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--gray-800);
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .courses-count {
+            color: var(--gray-600);
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 968px) {
+            .courses-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="instructor.html">Become Formateur</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About</a>
+            <a href="instructor.html">Become Formateur</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore <span class="text-gradient">Courses</span></h1>
+            <p>Discover practical courses designed to build real-world skills for your career.</p>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses-page">
+        <div class="container">
+            <div class="courses-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses...">
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-marketing" checked>
+                            <label for="cat-marketing">Digital Marketing</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-design" checked>
+                            <label for="cat-design">Design & Creative</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-programming" checked>
+                            <label for="cat-programming">Programming & AI</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-freelancing" checked>
+                            <label for="cat-freelancing">Freelancing</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-business" checked>
+                            <label for="cat-business">Business</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Level</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="level-beginner" checked>
+                            <label for="level-beginner">Beginner</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="level-intermediate" checked>
+                            <label for="level-intermediate">Intermediate</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="level-advanced" checked>
+                            <label for="level-advanced">Advanced</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Duration</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="dur-short" checked>
+                            <label for="dur-short">0-5 hours</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="dur-medium" checked>
+                            <label for="dur-medium">5-20 hours</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="dur-long" checked>
+                            <label for="dur-long">20+ hours</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;">Apply Filters</button>
+                </aside>
+
+                <!-- Courses Grid -->
+                <div>
+                    <div class="courses-header">
+                        <span class="courses-count">Showing <strong>12</strong> courses</span>
+                        <select class="sort-select">
+                            <option>Most Popular</option>
+                            <option>Newest</option>
+                            <option>Highest Rated</option>
+                            <option>Price: Low to High</option>
+                        </select>
+                    </div>
+
+                    <div class="courses-grid">
+                        <!-- Course 1 -->
+                        <div class="course-card" data-category="marketing">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop"
+                                    alt="Digital Marketing">
+                                <span class="course-badge">Bestseller</span>
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Digital Marketing</span>
+                                <h4>Complete Digital Marketing Mastery</h4>
+                                <p>Learn SEO, social media, Google Ads, and content strategy from scratch.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 2 -->
+                        <div class="course-card" data-category="design">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=250&fit=crop"
+                                    alt="UI/UX Design">
+                                <span class="course-badge">New</span>
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Design & Creative</span>
+                                <h4>UI/UX Design Fundamentals</h4>
+                                <p>Master Figma and create stunning user interfaces for web and mobile.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 3 -->
+                        <div class="course-card" data-category="programming">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop"
+                                    alt="Web Development">
+                                <span class="course-badge">Popular</span>
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Programming & AI</span>
+                                <h4>Full Stack Web Development</h4>
+                                <p>Build modern web applications with HTML, CSS, JavaScript, React, Node.js.</p>
+                                <div class="course-meta">
+                                    <div class="course-level intermediate"><span></span>Intermediate</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 4 -->
+                        <div class="course-card" data-category="freelancing">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&h=250&fit=crop"
+                                    alt="Freelancing">
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Freelancing</span>
+                                <h4>Freelancing Masterclass</h4>
+                                <p>Start your freelance career. Find clients, price services, build your brand.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 5 -->
+                        <div class="course-card" data-category="programming">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=250&fit=crop"
+                                    alt="AI Course">
+                                <span class="course-badge">Hot</span>
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Programming & AI</span>
+                                <h4>AI & Machine Learning Basics</h4>
+                                <p>Introduction to AI, Python for ML, and building your first AI projects.</p>
+                                <div class="course-meta">
+                                    <div class="course-level intermediate"><span></span>Intermediate</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 6 -->
+                        <div class="course-card" data-category="business">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=250&fit=crop"
+                                    alt="Business">
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Business</span>
+                                <h4>Starting Your Online Business</h4>
+                                <p>From idea to launch - validate, build, and grow a profitable business.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 7 -->
+                        <div class="course-card" data-category="design">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=400&h=250&fit=crop"
+                                    alt="Graphic Design">
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Design & Creative</span>
+                                <h4>Graphic Design for Beginners</h4>
+                                <p>Learn Adobe Photoshop and Illustrator to create stunning visual designs.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 8 -->
+                        <div class="course-card" data-category="marketing">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=250&fit=crop"
+                                    alt="Social Media">
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Digital Marketing</span>
+                                <h4>Social Media Marketing Pro</h4>
+                                <p>Master Instagram, TikTok, and Facebook to grow brands and businesses.</p>
+                                <div class="course-meta">
+                                    <div class="course-level intermediate"><span></span>Intermediate</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course 9 -->
+                        <div class="course-card" data-category="programming">
+                            <div class="course-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=250&fit=crop"
+                                    alt="Python">
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">Programming & AI</span>
+                                <h4>Python Programming Bootcamp</h4>
+                                <p>Complete Python course from basics to advanced with real-world projects.</p>
+                                <div class="course-meta">
+                                    <div class="course-level"><span></span>Beginner</div>
+                                    <a href="course-detail.html" class="btn btn-sm btn-primary">View</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="MAWJA" style="height: 100px;">
+      </a>
+                    <p>Empowering the next generation with practical, job-ready skills.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="#">Learning Paths</a></li>
+                        <li><a href="#">Free Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="instructor.html">Become Formateur</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MAWJA. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            const grid = document.querySelector('.courses-grid');
+            const searchInput = document.querySelector('.search-box input');
+            const sortSelect = document.querySelector('.sort-select');
+            const countElem = document.querySelector('.courses-count');
+            const applyBtn = document.querySelector('.filters-sidebar button.btn-primary');
+
+            // Parse URL Query Params
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialCategory = urlParams.get('category');
+            const initialSearch = urlParams.get('search');
+
+            if (initialSearch && searchInput) {
+                searchInput.value = initialSearch;
+            }
+
+            // Uncheck other categories if a specific category param is present
+            if (initialCategory) {
+                const catCheckboxes = document.querySelectorAll('.filter-group:nth-of-type(1) input[type="checkbox"]');
+                catCheckboxes.forEach(cb => {
+                    const label = document.querySelector(`label[for="${cb.id}"]`);
+                    if (label && label.textContent.trim().toLowerCase() === initialCategory.toLowerCase()) {
+                        cb.checked = true;
+                    } else {
+                        cb.checked = false;
+                    }
+                });
+            }
+
+            async function loadAndRenderCourses() {
+                if (!grid) return;
+                
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--gray-500);">
+                        <i class="fas fa-spinner fa-spin fa-2x" style="color:var(--primary);margin-bottom:1rem;"></i>
+                        <p>Loading courses from Supabase...</p>
+                    </div>
+                `;
+
+                const search = searchInput ? searchInput.value.trim() : '';
+                let rawCourses = await fetchCourses({ search });
+
+                if (!rawCourses) rawCourses = [];
+
+                // Filter by categories
+                const activeCategories = [];
+                const catMap = {
+                    'cat-marketing': 'Digital Marketing',
+                    'cat-design': 'Design & Creative',
+                    'cat-programming': 'Programming & AI',
+                    'cat-freelancing': 'Freelancing',
+                    'cat-business': 'Business'
+                };
+                Object.entries(catMap).forEach(([id, name]) => {
+                    const cb = document.getElementById(id);
+                    if (cb && cb.checked) activeCategories.push(name);
+                });
+
+                let filtered = rawCourses;
+                if (activeCategories.length > 0 && activeCategories.length < 5) {
+                    filtered = filtered.filter(c => activeCategories.includes(c.category));
+                }
+
+                // Filter by levels
+                const activeLevels = [];
+                if (document.getElementById('level-beginner')?.checked) activeLevels.push('beginner');
+                if (document.getElementById('level-intermediate')?.checked) activeLevels.push('intermediate');
+                if (document.getElementById('level-advanced')?.checked) activeLevels.push('advanced');
+
+                if (activeLevels.length > 0 && activeLevels.length < 3) {
+                    filtered = filtered.filter(c => activeLevels.includes((c.level || 'beginner').toLowerCase()));
+                }
+
+                // Sort
+                const sortValue = sortSelect ? sortSelect.value : 'Most Popular';
+                if (sortValue.includes('Low to High')) {
+                    filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+                } else if (sortValue.includes('High to Low')) {
+                    filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+                } else if (sortValue.includes('Newest')) {
+                    filtered.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+                }
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:3rem;background:white;border-radius:1rem;">
+                            <i class="fas fa-search fa-3x" style="color:var(--gray-300);margin-bottom:1rem;"></i>
+                            <h3>No courses found</h3>
+                            <p style="color:var(--gray-500);">Try searching for something else or adjusting your filters.</p>
+                        </div>
+                    `;
+                    if (countElem) countElem.innerHTML = 'Showing <strong>0</strong> courses';
+                    return;
+                }
+
+                if (countElem) countElem.innerHTML = `Showing <strong>${filtered.length}</strong> courses`;
+                grid.innerHTML = filtered.map(renderCourseCard).join('');
+            }
+
+            // Bind listeners
+            if (searchInput) {
+                let timer;
+                searchInput.addEventListener('input', () => {
+                    clearTimeout(timer);
+                    timer = setTimeout(loadAndRenderCourses, 300);
+                });
+            }
+
+            if (sortSelect) {
+                sortSelect.addEventListener('change', loadAndRenderCourses);
+            }
+
+            if (applyBtn) {
+                applyBtn.addEventListener('click', loadAndRenderCourses);
+            }
+
+            document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', loadAndRenderCourses);
+            });
+
+            // Initial Load
+            loadAndRenderCourses();
+        });
+    </script>
+</body>
+</html>
